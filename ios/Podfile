@@ -50,6 +50,8 @@ target 'SimplelinkConnect' do
   pod 'RxSwift'
   pod 'RxCocoa'
   pod 'iOSMcuManagerLibrary', '1.9.4'
+  # The Spotflow gateway's MQTT client (CocoaMQTT) imports this Objective-C pod as a module.
+  pod 'MqttCocoaAsyncSocket', :modular_headers => true
   
 
   post_install do |installer|

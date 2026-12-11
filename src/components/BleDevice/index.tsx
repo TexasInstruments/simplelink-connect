@@ -42,6 +42,8 @@ import { getIconByPeripheralInfo } from '../../hooks/uuidToBrand';
 import { useServiceViewContext } from '../../context/ServiceViewContext';
 import { useSpecificScreenConfigContext } from '../../context/SpecificScreenOptionsContext';
 import { ScanOptionsState } from '../../context/ScanOptionsContext';
+import { SpotflowRelayStatus } from '../../spotflow/SpotflowRelayStatus';
+import { useSpotflowDiscovery } from '../../spotflow/useSpotflowDiscovery';
 
 interface BleDeviceProps {
   peripheralId: string;
@@ -60,6 +62,7 @@ const initialState: BleDevicePropsState = {
 
 const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
   const [state, setState] = useState<BleDevicePropsState>(initialState);
+  const beginSpotflowDiscovery = useSpotflowDiscovery(peripheralId);
   const { specificScreenConfig } = useSpecificScreenConfigContext();
   const disconnectInInterval = useRef<boolean>(specificScreenConfig.disconnectInInterval);
 
@@ -82,26 +85,23 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
     console.log("discovering services")
 
     setState(prev => ({ ...prev, deviceState: 'Discovering' }));
+    const reportSpotflow = beginSpotflowDiscovery(id);
 
     try {
       const peripheralInfo = await BleManager.retrieveServices(id);
-      const parsedServices =
-        Platform.OS === 'ios'
-          ? peripheralInfo.services?.map((uuid: string) => ({ uuid }))
-          : peripheralInfo.services;
-
+      reportSpotflow(peripheralInfo);
       if (!peripheralInfo.name) peripheralInfo.name = 'Unknown';
       const infoWithIcon = getIconByPeripheralInfo(peripheralInfo);
 
       setState(prev => ({
         ...prev,
         deviceState: 'Connected',
-        peripheralInfo: { ...infoWithIcon, services: parsedServices },
+        peripheralInfo: infoWithIcon,
       }));
     } catch (error) {
       console.log('retrieveServices error:', error);
     }
-  }, []);
+  }, [beginSpotflowDiscovery]);
 
   // --- Handle a single connection ---
   const handleConnection = (id: string) => {
@@ -145,7 +145,8 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
         delete connectionTimeouts[id];
 
         console.log(`Connection failed for ${id}:`, error);
-        reject(error instanceof Error ? error : new Error('Connection error'));
+        // Keep the code and domain of a CoreBluetooth error, e.g. a lost pairing.
+        reject(error instanceof Error ? error : Object.assign(new Error('Connection error'), typeof error === 'object' ? error : undefined));
       }
     });
 
@@ -208,6 +209,25 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
       })
       .catch(e => {
         console.warn('Connection attempt failed (handled):', e.message || e);
+        // iOS: the device was reset and no longer accepts this phone's pairing. Retrying cannot help.
+        if (e?.domain === 'CBErrorDomain' && e?.code === 14 && connectTimeout.current) {
+          clearTimeout(connectTimeout.current);
+          connectTimeout.current = null;
+          Alert.alert(
+            'Pairing Lost',
+            'The device no longer recognizes this iPhone, probably because it was reset. In Settings › Bluetooth, tap ⓘ next to the device, choose Forget This Device, then connect again.',
+            [{
+              text: 'OK',
+              style: 'cancel',
+              onPress: () => {
+                reconnectionFailed.current = true;
+                disconnectSubscription.current?.remove();
+                navigation.navigate('Scanner');
+              },
+            }]
+          );
+          return;
+        }
         // Don't clear timeout - let it fire to show alert if reconnection keeps failing
         console.log('[CONNECT] Connection failed, keeping timeout active');
       });
@@ -266,7 +286,7 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
           bondSubscription.current?.remove();
         }
       };
-    }, [peripheralId])
+    }, [peripheralId, discover])
   );
 
   useEffect(() => {
@@ -287,6 +307,7 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
         discover={discover}
         connect={connect}
         {...props} />
+      <SpotflowRelayStatus key={peripheralId} peripheralId={peripheralId} />
       <DeviceServices peripheralInfo={state.peripheralInfo} />
       {state.deviceState !== 'Connected' && <DeviceServiceSkeleton />}
     </ScrollView>
