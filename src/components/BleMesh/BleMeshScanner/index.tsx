@@ -118,6 +118,10 @@ const BleMeshScanner: React.FC<Props> = ({ route }) => {
             const index = prev.findIndex(p => p.id === scanResult.id);
             // Device is already discovered
             if (index >= 0) {
+                // Ignore updates for the same device that arrive less than 500ms apart 
+                if (currentTime - (prev[index].lastSeen ?? 0) < 500) {
+                    return prev;
+                }
                 // Update the existing device's RSSI and current time
                 const updatedPeripherals = [...prev];
 
@@ -143,13 +147,13 @@ const BleMeshScanner: React.FC<Props> = ({ route }) => {
 
         if (scanProvisionedNodes) {
             await callMeshModuleFunction('selectProvisionedNodeToConnect', peripheral.id, unicastAddr, peripheral.identifier ?? "");
-            navigation.navigate('BleMeshConfigureNode', { unicastAddr: unicastAddr, isConnecting: true }, { pop: true })
+            navigation.navigate('BleMeshConfigureNode', { unicastAddr: unicastAddr, isConnecting: true })
 
         }
         else {
             if (Platform.OS == "android") {
                 callMeshModuleFunction('selectUnprovisionedNode', peripheral.id);
-                navigation.navigate('BleMeshProvisionNode', { pop: true })
+                navigation.navigate('BleMeshProvisionNode')
             }
             else { // ios
                 // if there is more then one bearer - let the user choose the bearer to provision with (use proxy node or gatt bearer)
@@ -160,7 +164,7 @@ const BleMeshScanner: React.FC<Props> = ({ route }) => {
                 else {
                     // use the default bearer
                     callMeshModuleFunction('selectUnprovisionedNode', peripheral.id, 0);
-                    navigation.navigate('BleMeshProvisionNode', { pop: true })
+                    navigation.navigate('BleMeshProvisionNode')
 
                 }
             }
@@ -171,16 +175,42 @@ const BleMeshScanner: React.FC<Props> = ({ route }) => {
     const onBearerSelected = (bearerIndex: number) => {
         console.log("selected bearer:", selectedPeripheral?.bearers[bearerIndex])
         callMeshModuleFunction('selectUnprovisionedNode', selectedPeripheral?.id, bearerIndex);
-        navigation.navigate('BleMeshProvisionNode', { pop: true })
+        navigation.navigate('BleMeshProvisionNode')
     }
 
-    const ScannedDevice = ({ peripheral }: { peripheral: ScanResult }) => {
-        return (
-            <TouchableOpacity
-                style={[styles.scannedDeviceContainer, meshStyles.shadow]}
-                onPress={() => onSelectNode(peripheral)} accessibilityLabel={peripheral.id + " " + peripheral.lastSeen} testID={peripheral.id + " " + peripheral.lastSeen}
-                contentDescription={peripheral.id + " " + peripheral.lastSeen}
-            >
+    return (
+        <View style={meshStyles.container}>
+            <Text style={[meshStyles.title, { marginBottom: 20 }]}>Scanning devices...</Text>
+            <ScrollView>
+                {scanResult.map((peripheral) => (
+                    <ScannedDevice key={peripheral.id} peripheral={peripheral} onPress={onSelectNode} />
+                ))}
+                {scanResult.length == 0 && (
+                    <>
+                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
+                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
+                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
+                    </>
+                )}
+            </ScrollView>
+            <BearerSelectionModal
+                setModalVisible={setBearerModalVisible}
+                visible={bearerModalVisible}
+                onSelectBearer={onBearerSelected}
+                bearerOptions={selectedPeripheral?.bearers}
+            />
+        </View>
+    );
+};
+
+const ScannedDevice = ({ peripheral, onPress }: { peripheral: ScanResult; onPress: (p: ScanResult) => void }) => {
+    return (
+        <TouchableOpacity
+            style={[styles.scannedDeviceContainer, meshStyles.shadow]}
+            onPress={() => onPress(peripheral)}
+            testID={peripheral.id}
+            accessibilityLabel={peripheral.id}
+        >
                 <View style={styles.leftSection}>
                     <View style={styles.deviceInfo}>
                         <Text style={styles.priName}>{peripheral.name || 'Unknown'}</Text>
@@ -232,31 +262,6 @@ const BleMeshScanner: React.FC<Props> = ({ route }) => {
             </TouchableOpacity>
         );
     };
-
-    return (
-        <View style={meshStyles.container}>
-            <Text style={[meshStyles.title, { marginBottom: 20 }]}>Scanning devices...</Text>
-            <ScrollView>
-                {scanResult.map((peripheral) => (
-                    <ScannedDevice key={peripheral.id} peripheral={peripheral} />
-                ))}
-                {scanResult.length == 0 && (
-                    <>
-                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
-                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
-                        <Skeleton animation='pulse' style={{ width: "100%", height: 50, marginBottom: 10 }} />
-                    </>
-                )}
-            </ScrollView>
-            <BearerSelectionModal
-                setModalVisible={setBearerModalVisible}
-                visible={bearerModalVisible}
-                onSelectBearer={onBearerSelected}
-                bearerOptions={selectedPeripheral?.bearers}
-            />
-        </View>
-    );
-};
 
 const styles = StyleSheet.create({
     scannedDeviceContainer: {

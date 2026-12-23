@@ -134,8 +134,8 @@ const BleMeshNetworkKeys: React.FC = () => {
     const DisplayNetworkKey = ({ netKey, isPrimaryKey }: any) => {
         return (
             <View style={[meshStyles.optionsBox, meshStyles.shadow]}>
-                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(netKey, isPrimaryKey)}>
-                    <Text style={[meshStyles.subject]} accessibilityLabel={netKey.name}>{netKey.name}</Text>
+                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(netKey, isPrimaryKey)} accessibilityLabel={netKey.name} testID={netKey.name}>
+                    <Text style={[meshStyles.subject]} accessibilityLabel={netKey.name} testID={netKey.name}>{netKey.name}</Text>
                     <MaterialIcons name={netKey.expand ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={20} />
                 </TouchableOpacity>
                 {
@@ -206,7 +206,7 @@ const BleMeshNetworkKeys: React.FC = () => {
                 <View style={{ height: 15 }} />
                 <Text style={[meshStyles.subject, { marginBottom: 10 }]}>Sub Network Keys</Text>
                 {subNetKeys.map((key, index) => {
-                    return <DisplayNetworkKey netKey={key} key={index} isPrimaryKey={false} accessibilityLabel={key} />;
+                    return <DisplayNetworkKey netKey={key} key={index} isPrimaryKey={false} accessibilityLabel={key} testID={key}/>;
                 })}
                 {subNetKeys.length === 0 && <Text>No sub keys available</Text>}
             </ScrollView>
@@ -214,6 +214,7 @@ const BleMeshNetworkKeys: React.FC = () => {
             <TouchableOpacity
                 style={meshStyles.fab}
                 onPress={openAddKeyModal}
+                testID="add_sub_key"
                 accessibilityLabel="add_sub_key"
             >
                 <MaterialCommunityIcons

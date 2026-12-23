@@ -124,17 +124,17 @@ const DeviceService: React.FC<Props> = ({ service, peripheralInfo }) => {
         <TouchableOpacity
           accessibilityLabel="serviceChevronIcon"
           testID="serviceChevronIcon"
-          onPress={() =>
-            navigation.navigate('Characteristics', {
-              peripheralInfo: peripheralInfo!,
-              serviceUuid: serviceUuid,
-              icon: {
-                type: icon?.type!,
-                iconName: icon?.iconName!,
-              },
-              serviceName: serviceName,
-            }, { pop: true })
-          }
+          onPress={() => 
+              navigation.navigate('Characteristics', {
+                peripheralInfo: peripheralInfo!,
+                serviceUuid: serviceUuid,
+                icon: {
+                  type: icon?.type!,
+                  iconName: icon?.iconName!,
+                },
+                serviceName: serviceName,
+            })
+            }
         >
           <EvilIcons name="chevron-right" size={40} color="black" />
         </TouchableOpacity>

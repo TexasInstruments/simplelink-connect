@@ -19,10 +19,10 @@ public class CSPackage implements ReactPackage {
     @Override
     public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
         List<NativeModule> modules = new ArrayList<>();
-        // Only load CSModule on Android 16+ (API 36) where android.ranging.* APIs exist
-        // On older devices, use CSModuleStub which returns
-        // isChannelSoundingSupported=false
-        boolean csSupported = Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1;
+        // Only load CSModule on Android 16+ (API 36) where android.ranging.* APIs exist.
+        // CSModuleBase is always loaded; its isChannelSoundingSupported() returns false  
+        // on older devices or devices without CS hardware. 
+        boolean csSupported = Build.VERSION.SDK_INT >= 36;
 
         if (csSupported) {
             modules.add(new com.ti.connectivity.simplelinkconnect.CSModule(reactContext));

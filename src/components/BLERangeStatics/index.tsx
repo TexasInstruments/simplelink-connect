@@ -42,6 +42,7 @@ const BLERangeStatics: React.FC<Props> = ({ peripheralId }) => {
     const [avgRssi, setAvgRssi] = useState<string | number>('N/A');
     const [minRssi, setMinRssi] = useState<string | number>('N/A');
     const [maxRssi, setMaxRssi] = useState<string | number>('N/A');
+    const [currentRssi, setCurrentRssi] = useState<string | number>('N/A');
     const [rssiEntries, setRssiEntries] = useState<RssiEntry[]>([]);
 
     const [isRunning, setIsRunning] = useState(false);
@@ -223,6 +224,7 @@ const BLERangeStatics: React.FC<Props> = ({ peripheralId }) => {
             }
             else if (characteristic.toLowerCase().includes(CurrentRssiUUID)) {
                 decimalValue = bytes.readIntLE(0, 1);
+                setCurrentRssi(decimalValue);
                 setRssiEntries(prev => {
                     let newIndex = prev.length > 0 ? prev[prev.length - 1].x + 1 : 0
                     const newEntry = {
@@ -359,7 +361,7 @@ const BLERangeStatics: React.FC<Props> = ({ peripheralId }) => {
                         </View>
                     </View>
                     <View style={[styles.chartContainer]}>
-                        <Text style={[styles.title]}>Current RSSI</Text>
+                        <Text style={[styles.title]}>Current RSSI: <Text style={[styles.data]}>{currentRssi} dBm</Text></Text>
                         <View style={styles.chartHeader}>
                             <Text style={{ fontSize: 12, fontWeight: 'bold' }}>dBm</Text>
                             <View style={{ flex: 1 }} />

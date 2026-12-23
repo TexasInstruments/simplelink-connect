@@ -37,7 +37,7 @@
  */
 import { BottomTabNavigationOptions, BottomTabNavigationProp, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer, DefaultTheme, DarkTheme, Theme, DrawerActions, useNavigation, useFocusEffect, RouteProp } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import * as React from 'react';
 import { Alert, ColorSchemeName, Linking, Platform, View, Text, useWindowDimensions, BackHandler } from 'react-native';
@@ -157,7 +157,7 @@ export default function Navigation({
  * A root stack navigator is often used for displaying modals on top of all other content.
  * https://reactnavigation.org/docs/modal
  */
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack = createStackNavigator<RootStackParamList>();
 
 const MeshMenu = ({ navigation }: any) => {
   const [visible, setVisible] = React.useState(false);
@@ -227,7 +227,7 @@ const MeshMenu = ({ navigation }: any) => {
         visible={visible}
         onDismiss={closeMenu}
         anchor={
-          <TouchableOpacity style={{ paddingRight: 15 }} onPress={openMenu} accessibilityLabel="dots_vertical">
+          <TouchableOpacity style={{ paddingRight: 15 }} onPress={openMenu} accessibilityLabel="dots_vertical" testID="dots_vertical">
             <MaterialCommunityIcons name="dots-vertical" size={24} color="white" />
           </TouchableOpacity>
         }
@@ -244,7 +244,7 @@ const MeshMenu = ({ navigation }: any) => {
         <Menu.Item
           onPress={() => { navigation.navigate('BleMeshProvisionerScreen'); closeMenu(); }}
           title="Provisioners"
-          accessibilityLabel="provisioners"
+          accessibilityLabel="provisioners" testID="provisioners"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="transit-connection-horizontal" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -253,7 +253,7 @@ const MeshMenu = ({ navigation }: any) => {
         <Menu.Item
           onPress={() => { navigation.navigate('BleMeshProxies'); closeMenu(); }}
           title="Proxies"
-          accessibilityLabel="proxies"
+          accessibilityLabel="proxies" testID="proxies"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="arrow-decision" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -262,6 +262,7 @@ const MeshMenu = ({ navigation }: any) => {
         <Menu.Item
           onPress={() => { navigation.navigate('BleMeshNetworkKeys'); closeMenu(); }}
           accessibilityLabel="configure_network_keys"
+          testID="configure_network_keys"
           title="Configure network keys"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="key" size={size} color={"black"}></MaterialCommunityIcons>
@@ -272,6 +273,7 @@ const MeshMenu = ({ navigation }: any) => {
           onPress={() => { navigation.navigate('BleMeshApplicationKeys'); closeMenu(); }}
           title="Configure app keys"
           accessibilityLabel="configure_app_keys"
+          testID="configure_app_keys"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="key" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -280,6 +282,7 @@ const MeshMenu = ({ navigation }: any) => {
           onPress={exportMeshNetwork}
           title="Export network"
           accessibilityLabel="export_network"
+          testID="export_network"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="download" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -289,6 +292,7 @@ const MeshMenu = ({ navigation }: any) => {
           onPress={importMeshNetwork}
           title="Import network"
           accessibilityLabel="import_network"
+          testID="import_network"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="upload" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -298,6 +302,7 @@ const MeshMenu = ({ navigation }: any) => {
           onPress={resetMeshNetwork}
           title="Reset network"
           accessibilityLabel="reset_network"
+          testID="reset_network"
           leadingIcon={(({ size }) => (
             <MaterialCommunityIcons name="trash-can-outline" size={size} color={"black"}></MaterialCommunityIcons>
           ))}
@@ -321,14 +326,14 @@ function RootNavigator() {
   const { fontScale } = useWindowDimensions();
 
   return (
-    <Stack.Navigator initialRouteName={'HomeScreen'} id="stack">
+    <Stack.Navigator initialRouteName={'HomeScreen'} id="stack" screenOptions={{ headerTitleAlign: 'center', headerLeftContainerStyle: { paddingLeft: 8 } }}>
 
       <Stack.Screen
         name="HomeScreen"
         component={HomeScreen}
         options={() => ({
           title: 'SimpleLink Connect',
-          headerTitleAlign: 'start',
+          headerTitleAlign: 'center',
           headerStyle: {
             backgroundColor: '#cc0000',
           },
@@ -421,7 +426,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => navigation.navigate('HomeScreen', { pop: true })} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => navigation.navigate('HomeScreen')} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           },
@@ -443,7 +448,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => navigation.navigate('HomeScreen', { pop: true })} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => navigation.navigate('HomeScreen')} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           },
@@ -453,7 +458,7 @@ function RootNavigator() {
         name="ChannelSoundingRanging"
         component={ChannelSoundingRangingScreen}
         options={({ navigation }) => ({
-          title: 'Channel Sounding Ranging',
+          title: 'Channel Sounding',
           headerTitleAlign: 'center',
           headerStyle: {
             backgroundColor: '#cc0000',
@@ -464,7 +469,7 @@ function RootNavigator() {
           headerTintColor: 'white',
           headerLeft: (props) => {
             return (
-              <TouchableOpacity {...props} onPress={() => navigation.goBack()} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => navigation.goBack()} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           },
@@ -486,7 +491,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => navigation.pop()} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => navigation.pop()} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -509,7 +514,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => navigation.pop()} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => navigation.pop()} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -532,7 +537,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); console.log(navigation) }} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); console.log(navigation) }} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -553,7 +558,7 @@ function RootNavigator() {
           headerTintColor: 'white',
           headerLeft: (props) => {
             return (
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -596,7 +601,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -642,7 +647,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -664,7 +669,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -686,7 +691,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -708,7 +713,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} accessibilityLabel="back_arrow" >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -730,7 +735,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -752,7 +757,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -774,7 +779,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity >)
           }
@@ -796,7 +801,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} >
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -818,7 +823,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} accessibilityLabel="back_arrow">
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -840,7 +845,7 @@ function RootNavigator() {
           headerLeft: (props) => {
             return (
               //We could use some svg icon
-              <TouchableOpacity {...props} onPress={async () => { navigation.navigate('BleMesh', { pop: true }); await callMeshModuleFunction('disconnect'); console.log('CALLING DISCONNECT') }} accessibilityLabel="back_arrow">
+              <TouchableOpacity {...props} onPress={async () => { navigation.navigate('BleMesh'); await callMeshModuleFunction('disconnect'); console.log('CALLING DISCONNECT') }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -861,7 +866,7 @@ function RootNavigator() {
           headerTintColor: 'white',
           headerLeft: (props) => {
             return (
-              <TouchableOpacity {...props} onPress={() => { navigation.navigate('BleMesh', { pop: true }); }} accessibilityLabel="back_arrow">
+              <TouchableOpacity {...props} onPress={() => { navigation.navigate('BleMesh'); }} testID="back_arrow" accessibilityLabel="back_arrow">
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>)
           }
@@ -871,14 +876,19 @@ function RootNavigator() {
         <Stack.Screen
           name="GenericModelView"
           component={GenericModelView}
-          options={{
+          options={({ navigation }) => ({
             title: 'Node Model',
             headerTintColor: 'white',
             headerTitleStyle: {
               fontSize: 17 / fontScale
             },
-            headerTitleAlign: 'center'
-          }}
+            headerTitleAlign: 'center',
+            headerLeft: (props) => (
+              <TouchableOpacity {...props} onPress={() => { navigation.pop(); }} testID="back_arrow" accessibilityLabel="back_arrow">
+                <AntDesign name="left" size={24} color="white" />
+              </TouchableOpacity>
+            )
+          })}
         />
       </Stack.Group>
     </Stack.Navigator>
@@ -907,16 +917,22 @@ function DrawerNavigation() {
         component={ScanScreen}
         options={({ navigation }) => ({
           title: 'Scanner',
+          headerTitleAlign: 'center',
+          headerStyle: { backgroundColor: '#cc0000' },
           headerTitleStyle: { color: 'white' },
+          headerTintColor: 'white',
           tabBarIcon: ({ }) => <TabBarIcon name="code" color={'color'} />,
           headerLeft: (props) => {
             const goHome = () => {
               BleManager.stopScan();
-              navigation.navigate('HomeScreen', { pop: true });
+              const parent = navigation.getParent();
+              if (parent) {
+                parent.navigate('HomeScreen');
+              }
             };
 
             return (
-              <TouchableOpacity {...props} style={{ paddingLeft: 15 }} onPress={goHome}>
+              <TouchableOpacity {...props} style={{ paddingLeft: 10 }} onPress={goHome}>
                 <MaterialIcons name="home" size={24} color="white" />
               </TouchableOpacity>
             );
@@ -930,7 +946,7 @@ function DrawerNavigation() {
 
 const CharacteristicSettingDrawer = createDrawerNavigator();
 
-function CharacteristicsDrawer({ route }) {
+function CharacteristicsDrawer({ route }: any) {
   const { characteristicView, serviceName, hasSpecificScreen, hasTestOption } = useCharacteristicViewContext();
 
   return (
@@ -964,7 +980,7 @@ function CharacteristicsDrawer({ route }) {
         headerLeft: (props) => (
 
           <TouchableOpacity
-            testID='backButton' style={{ paddingLeft: 15 }} accessibilityLabel='backButton'
+            testID='back_arrow' style={{ paddingLeft: 15 }} accessibilityLabel='back_arrow'
             {...props}
             onPress={() => navigation.goBack()}
           >
@@ -1023,7 +1039,7 @@ function BottomTabNavigator() {
             };
 
             return (
-              <TouchableOpacity {...props} style={{ paddingLeft: 15 }} onPress={goBack} testID='backButton' accessibilityLabel='backButton'>
+              <TouchableOpacity {...props} style={{ paddingLeft: 15 }} onPress={goBack} testID='back_arrow' accessibilityLabel='back_arrow'>
                 <AntDesign name="left" size={24} color="white" />
               </TouchableOpacity>
             );
@@ -1079,7 +1095,7 @@ function DeviceMenu({ navigation }: any) {
                 iconName: 'download',
               },
               serviceName: 'TI OAD',
-            }, { pop: true }),
+            }),
             style: 'cancel',
           },
           {
@@ -1100,7 +1116,7 @@ function DeviceMenu({ navigation }: any) {
           iconName: 'download',
         },
         serviceName: 'TI OAD',
-      }, { pop: true })
+      })
     }
   }
   const openDfuModal = (navigation: any) => {
@@ -1112,7 +1128,7 @@ function DeviceMenu({ navigation }: any) {
         iconName: 'download',
       },
       serviceName: 'Zephyr MCU Manager Service',
-    }, { pop: true })
+    })
 
   }
 

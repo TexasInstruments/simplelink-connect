@@ -90,7 +90,7 @@ const BleMeshProvisionNode: React.FC<{ icon: string }> = ({ icon }) => {
 
         if (status == 'disconnected') {
             Alert.alert('Connection Timed Out')
-            navigation.navigate('BleMesh', { pop: true });
+            navigation.navigate('BleMesh');
             return;
         }
         connectionListener.remove();
@@ -103,7 +103,7 @@ const BleMeshProvisionNode: React.FC<{ icon: string }> = ({ icon }) => {
 
     const handleProvisionCompleted = (status: string) => {
         if (status == 'success') {
-            navigation.navigate('BleMeshConfigureNode', { unicastAddr: identifiedNodeRef.current!.unicastAddress, isConnecting: false }, { pop: true });
+            navigation.navigate('BleMeshConfigureNode', { unicastAddr: identifiedNodeRef.current!.unicastAddress, isConnecting: false });
         }
         else {
             Alert.alert('Error', status)
@@ -201,7 +201,7 @@ const BleMeshProvisionNode: React.FC<{ icon: string }> = ({ icon }) => {
                                 <Text style={[meshStyles.subject]}>Name</Text>
                                 <View style={{ display: 'flex', flexDirection: 'row' }}>
                                     <Text >{identifiedNode?.name ? identifiedNode?.name : 'N/A'}</Text>
-                                    <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditNodeName} accessibilityLabel="edit_name">
+                                    <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditNodeName} accessibilityLabel="edit_name" testID="edit_name">
                                         <MaterialIcons name="edit" size={20} />
                                     </TouchableOpacity>
                                 </View>
@@ -212,7 +212,7 @@ const BleMeshProvisionNode: React.FC<{ icon: string }> = ({ icon }) => {
                                 <Text style={[meshStyles.subject]}>Unicast address</Text>
                                 <View style={{ display: 'flex', flexDirection: 'row' }}>
                                     <Text>0x{identifiedNode?.unicastAddress.toString(16).toLocaleUpperCase()}</Text>
-                                    <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditUnicastAddr} accessibilityLabel="edit_address">
+                                    <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditUnicastAddr} accessibilityLabel="edit_address" testID="edit_address">
                                         <MaterialIcons name="edit" size={20} />
                                     </TouchableOpacity>
                                 </View>
@@ -228,7 +228,7 @@ const BleMeshProvisionNode: React.FC<{ icon: string }> = ({ icon }) => {
                             </View>
                         </View>
                         {!inProvisioningProgress && (
-                            <TouchableOpacity style={[meshStyles.button]} onPress={startProvisionNode} accessibilityLabel="provision">
+                            <TouchableOpacity style={[meshStyles.button]} onPress={startProvisionNode} testID="provision" accessibilityLabel="provision">
                                 <Text style={[meshStyles.textButton]}>Provision</Text>
                             </TouchableOpacity>
                         )}

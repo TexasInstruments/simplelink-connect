@@ -118,7 +118,8 @@ export const BindAppKeyModal: React.FC<Props> = ({ visible, setModalVisible, uni
                     // color={Colors.active}
                     onValueChange={() => {
                         handleBindAppKey(appKey);
-                    }} accessibilityLabel="toggle_key" />
+                    }} accessibilityLabel="toggle_key" 
+                    testID="toggle_key"/>
                 <Text style={[styles.keyText]}>{appKey.name}</Text>
             </View>
         )
@@ -145,7 +146,7 @@ export const BindAppKeyModal: React.FC<Props> = ({ visible, setModalVisible, uni
                         )
                     }
                     <TouchableOpacity onPress={() => setModalVisible(!visible)} style={{ alignSelf: 'flex-end', marginTop: 20 }} accessibilityLabel="close">
-                        <Text style={[meshStyles.modalTextButton]}>Close</Text>
+                        <Text style={{ textAlign: 'center', color: Colors.blue }}>Close</Text>
                     </TouchableOpacity>
                 </View>
             </View>

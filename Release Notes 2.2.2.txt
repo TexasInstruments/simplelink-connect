@@ -1,0 +1,21 @@
+Release 2.2.2 of TI Simplelink Connect
+This commit consolidates work done for Release 2.2.2 of the TI
+Simplelink Connect iOS and Android application
+
+Changes:
+    1. iOS:
+	    * Support Liquid Glass design introduced on iOS 26.1.
+	    * Added a direct link to the new SimpleLink Ranging app when navigating to Channel Sounding.
+
+    2. Android:  
+    	* Resolved a Channel Sounding crash occurring on non-Pixel Android devices. 
+
+    3. Mesh:
+        * Added a disclaimer highlighting that BLE Mesh provisioning is for evaluation purposes only. 
+        * Fixed an issue where the app would freeze during scanning in high-density BLE advertising environments. 
+
+    4. Stress Test:
+    	* Fixed duplicate BLE connections on iOS that caused stress test failures. [SLMAPP-375]
+        
+        
+Signed-off-by: Texas Instruments

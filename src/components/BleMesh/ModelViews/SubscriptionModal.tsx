@@ -16,9 +16,9 @@ interface Props {
 const SubscriptionAddresses = [
     { label: 'Groups', value: 0xC000, type: 2 },
     // { label: 'Unicast Address', value: 0x0001, type: 1 },
-    { label: 'All Proxies', value: 0xFFFC, type: 3 },
+    { label: 'All Proxies', value: 0xFFFC, type: 3},
     { label: 'All Friends', value: 0xFFFD, type: 4 },
-    { label: 'All Relays', value: 0xFFFE, type: 5 },
+    { label: 'All Relays', value: 0xFFFE, type: 5},
     // { label: 'Virtual Address', value: 0x0001, type: 7 },
 ];
 
@@ -114,6 +114,7 @@ export const SubscriptionModal: React.FC<Props> = ({ visible, setModalVisible, u
                                 setAddress(item.value);
                             }}
                             accessibilityLabel="address_type"
+                            testID="address_type"
                         />
                         {selectedAddressType.label === 'Groups' && (
                             <View>
@@ -132,6 +133,7 @@ export const SubscriptionModal: React.FC<Props> = ({ visible, setModalVisible, u
                                             status={useExistingGroup ? 'checked' : 'unchecked'}
                                             onPress={() => setUseExistingGroup(true)}
                                             accessibilityLabel="use_existing_group"
+                                            testID="use_existing_group"
                                         />
                                     </View>
 
@@ -155,6 +157,7 @@ export const SubscriptionModal: React.FC<Props> = ({ visible, setModalVisible, u
                                                 setSelectedGroup(item);
                                             }}
                                             accessibilityLabel="choose_group"
+                                            testID="choose_group"
                                         />
                                     )
                                 }
@@ -235,10 +238,10 @@ export const SubscriptionModal: React.FC<Props> = ({ visible, setModalVisible, u
                         {/* Actions Buttons */}
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 30 }}>
                             <TouchableOpacity onPress={() => setModalVisible(!visible)} accessibilityLabel="close">
-                                <Text style={[meshStyles.modalTextButton]}>Close</Text>
+                                <Text style={{ textAlign: 'center', color: Colors.blue }}>Close</Text>
                             </TouchableOpacity>
                             <TouchableOpacity onPress={handleApply} accessibilityLabel="apply">
-                                <Text style={[meshStyles.modalTextButton]}>Apply</Text>
+                                <Text style={{ textAlign: 'center', color: Colors.blue }}>Apply</Text>
                             </TouchableOpacity>
                         </View>
 

@@ -112,7 +112,7 @@ const ScannedDevice: React.FC<Device> = ({
           isBonded: peripheral.isBonded,
           isConnected: peripheral.isConnected,
         },
-      }, { pop: true })
+      })
     );
   };
 

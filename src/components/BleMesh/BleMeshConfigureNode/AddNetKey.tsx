@@ -113,6 +113,7 @@ export const AddNetKeyModal: React.FC<Props> = ({ visible, setModalVisible, unic
                         setPrimaryNetKey({ ...primaryNetKey, checked: !primaryNetKey.checked })
                     }}
                     accessibilityLabel={netKey.name}
+                    testID={netKey.name}
                 />
                 <Text style={[styles.keyText]}>{netKey.name}</Text>
             </View>
@@ -128,7 +129,8 @@ export const AddNetKeyModal: React.FC<Props> = ({ visible, setModalVisible, unic
                     onValueChange={() => {
                         handleAddSubNetKey(netKey);
                     }}
-                    accessibilityLabel={netKey.name} />
+                    accessibilityLabel={netKey.name} 
+                    testID={netKey.name}/>
                 <Text style={[styles.keyText]}>{netKey.name}</Text>
             </View>
         )
@@ -150,7 +152,7 @@ export const AddNetKeyModal: React.FC<Props> = ({ visible, setModalVisible, unic
                             return <DisplaySubNetKey netKey={netKey} key={index} />
                         })
                     }
-                    <TouchableOpacity onPress={() => setModalVisible(!visible)} style={{ alignSelf: 'flex-end', marginTop: 20 }} accessibilityLabel="close">
+                    <TouchableOpacity onPress={() => setModalVisible(!visible)} style={{ alignSelf: 'flex-end', marginTop: 20 }} accessibilityLabel="close" testID="close">
                         <Text style={{ textAlign: 'center', color: Colors.blue }}>Close</Text>
                     </TouchableOpacity>
                 </View>

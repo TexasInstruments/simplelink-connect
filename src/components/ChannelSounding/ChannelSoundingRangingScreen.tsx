@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, StyleSheet, NativeEventEmitter, NativeModules, Platform, TouchableOpacity, processColor, Animated } from 'react-native';
+import { View, Text, StyleSheet, NativeEventEmitter, NativeModules, Platform, TouchableOpacity, processColor, Animated, Linking, Alert } from 'react-native';
 import { LineChart } from 'react-native-charts-wrapper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Colors from '../../constants/Colors';
@@ -9,9 +9,9 @@ import { useSpecificScreenConfigContext } from '../../context/SpecificScreenOpti
 // Message for unsupported platforms
 const getUnsupportedReason = (): string => {
     if (Platform.OS === 'ios') {
-        return 'Channel Sounding is not supported on iOS devices.';
+        return 'To use Channel Sounding on iOS, open the SimpleLink Ranging app.';
     }
-    return 'Channel Sounding requires Android 16 QPR2 or later.';
+    return 'Channel Sounding requires Android 16 QPR2+ and CS hardware.';
 };
 
 
@@ -136,7 +136,7 @@ const ChannelSoundingRangingScreen: React.FC<Props> = ({ peripheralId, periphera
     const [statusMessage, setStatusMessage] = useState('Device connected. Press Start to begin ranging');
     const [statusValue, setStatusValue] = useState<'Active' | 'Idle' | 'Stopped'>('Idle');
 
-    const bleCsEmitter = useRef(new NativeEventEmitter(NativeModules.CSModule)).current;
+    const bleCsEmitter = useRef(Platform.OS === 'android' ? new NativeEventEmitter(NativeModules.CSModule) : null).current;
     const maxDataPoints = 150; // Keep last 100 points
 
     // Track previous update rate to detect changes
@@ -205,6 +205,10 @@ const ChannelSoundingRangingScreen: React.FC<Props> = ({ peripheralId, periphera
         // ============================================
         // Connection & Service Discovery Events
         // ============================================
+
+        if (!bleCsEmitter) {
+            return () => { };
+        }
 
         // CS Service found on device
         const csServiceFoundSub = bleCsEmitter.addListener('onCsServiceFound', () => {
@@ -310,19 +314,21 @@ const ChannelSoundingRangingScreen: React.FC<Props> = ({ peripheralId, periphera
 
         // Cleanup on unmount
         return () => {
-            // Stop ranging if active when leaving screen
-            callCsModuleFunction('stopChannelSounding').catch(() => { });
+            if (bleCsEmitter) {
+                // Stop ranging if active when leaving screen
+                callCsModuleFunction('stopChannelSounding').catch(() => { });
 
-            // Remove all listeners
-            bleCsEmitter.removeAllListeners('onCsServiceFound');
-            bleCsEmitter.removeAllListeners('onDeviceBonded');
-            bleCsEmitter.removeAllListeners('onOpened');
-            bleCsEmitter.removeAllListeners('onOpenFailed');
-            bleCsEmitter.removeAllListeners('onRangingData');
-            bleCsEmitter.removeAllListeners('onRangingStarted');
-            bleCsEmitter.removeAllListeners('onRangingStopped');
-            bleCsEmitter.removeAllListeners('onRangingClosed');
-            bleCsEmitter.removeAllListeners('onScanError');
+                // Remove all listeners
+                bleCsEmitter.removeAllListeners('onCsServiceFound');
+                bleCsEmitter.removeAllListeners('onDeviceBonded');
+                bleCsEmitter.removeAllListeners('onOpened');
+                bleCsEmitter.removeAllListeners('onOpenFailed');
+                bleCsEmitter.removeAllListeners('onRangingData');
+                bleCsEmitter.removeAllListeners('onRangingStarted');
+                bleCsEmitter.removeAllListeners('onRangingStopped');
+                bleCsEmitter.removeAllListeners('onRangingClosed');
+                bleCsEmitter.removeAllListeners('onScanError');
+            }
         };
     }, []);
     const handleStartRanging = async () => {
@@ -468,12 +474,24 @@ const ChannelSoundingRangingScreen: React.FC<Props> = ({ peripheralId, periphera
 
     // Show unsupported message if device doesn't support channel sounding
     if (!isSupported) {
+        const openAppStore = () => {
+            const appStoreUrl = 'https://apps.apple.com/app/simplelink-ranging/id6819187130'; 
+            Linking.openURL(appStoreUrl).catch(() => {
+                Alert.alert('Error', 'Could not open App Store. Please search for "SimpleLink Ranging" manually.');
+            });
+        };
+
         return (
             <View style={styles.container}>
                 <View style={styles.unsupportedContainer}>
                     <MaterialCommunityIcons name="bluetooth-off" size={80} color={Colors.gray} />
                     <Text style={styles.unsupportedTitle}>Channel Sounding Not Available</Text>
                     <Text style={styles.unsupportedMessage}>{getUnsupportedReason()}</Text>
+                    {Platform.OS === 'ios' && (
+                        <Text style={styles.downloadLink} onPress={openAppStore}>
+                            Download SimpleLink Ranging
+                        </Text>
+                    )}
                 </View>
             </View>
         );
@@ -507,7 +525,7 @@ const ChannelSoundingRangingScreen: React.FC<Props> = ({ peripheralId, periphera
 
             <View style={styles.chartContainer}>
                 <View style={styles.chartHeader}>
-                    <Text style={styles.chartTitle}>Distance Over Time</Text>
+                    <Text style={styles.chartTitle}>Samples Over Time</Text>
                     <View style={styles.chartHeaderButtons}>
                         <TouchableOpacity
                             style={styles.chartHeaderButton}
@@ -777,6 +795,13 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         lineHeight: 24,
         marginBottom: 32,
+    },
+    downloadLink: {
+        fontSize: 16,
+        color: Colors.blue,
+        fontWeight: '600',
+        marginTop: 16,
+        textDecorationLine: 'underline',
     },
 });
 

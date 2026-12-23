@@ -79,7 +79,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
             let isConnected = await callMeshModuleFunction('isDeviceConnected', unicastAddr) as boolean;
             if (!isConnected) {
                 Alert.alert("Device disconnected")
-                navigation.navigate('BleMesh', { pop: true })
+                navigation.navigate('BleMesh')
             }
 
         } catch (e) {
@@ -241,7 +241,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                             )}
 
                             <View style={[styles.radioButtonContainer]}>
-                                <TouchableOpacity onPress={() => setUseExistingGroup(!useExistingGroup)} accessibilityLabel="create_new_group">
+                                <TouchableOpacity onPress={() => setUseExistingGroup(!useExistingGroup)} accessibilityLabel="create_new_group" testID="create_new_group">
                                     {!useExistingGroup ? (
                                         <MaterialCommunityIcons name="check-circle" size={20} color={Colors.blue} style={styles.checkIcon} />
                                     ) : (
@@ -262,6 +262,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                                             activeUnderlineColor={Colors.active}
                                             underlineColor={Colors.lightGray}
                                             accessibilityLabel="set_group_name"
+                                            testID="set_group_name"
                                         />
 
                                         <View style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
@@ -278,6 +279,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                                                 underlineColor={Colors.lightGray}
                                                 activeUnderlineColor={Colors.active}
                                                 accessibilityLabel="set_group_address"
+                                                testID="set_group_address"
                                             />
                                         </View>
                                     </View>
@@ -311,6 +313,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                         onChangeText={(v) => setTTL(Number(v))}
                         underlineColor={Colors.lightGray}
                         accessibilityLabel="set_ttl"
+                        testID="set_ttl"
                         contentStyle={{ fontWeight: 'bold' }}
                     />
 
@@ -352,6 +355,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                                 onChangeText={(v) => setPublishPeriodInterval(Number(v))}
                                 activeOutlineColor={Colors.active}
                                 accessibilityLabel="set_publish_period_interval"
+                                testID="set_publish_period_interval"
                                 underlineColor={Colors.lightGray}
                                 disabled={publishPeriodResolution == 'disabled'}
                             />
@@ -383,6 +387,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                                 value={publishRetransmissionCount}
                                 onChange={(item) => setPublishRetransmissionCount(item.value)}
                                 accessibilityLabel="set_retransmission_count"
+                                testID="set_retransmission_count"
                             />
                         </View>
                         <View style={{ flex: 1 }}>
@@ -398,6 +403,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                                 activeUnderlineColor={Colors.active}
                                 underlineColor={Colors.lightGray}
                                 accessibilityLabel="set_retransmission_interval"
+                                testID="set_retransmission_interval"
                                 disabled={publishRetransmissionCount == -1}
                                 contentStyle={{ fontWeight: 'bold' }}
                             />
@@ -428,6 +434,7 @@ const BleMeshSetPublicationModelsScreen: React.FC = ({ route }) => {
                         disabled={selectedModels.length == 0}
                         onPress={handleSetPublicationModels}
                         accessibilityLabel="set_publication"
+                        testID="set_publication"
                     >
                         <MaterialCommunityIcons
                             name="check-all"

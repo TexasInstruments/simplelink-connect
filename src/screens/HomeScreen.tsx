@@ -68,7 +68,7 @@ const HomeScreen: React.FC = () => {
     const MenuItem = ({ imgPath, subject, navigationPath, navigationParams }: any) => {
         return (
             <View style={[styles.menuItemContainer]}>
-                <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate(navigationPath, navigationParams, { pop: true })} accessibilityLabel={`${subject.toLowerCase()}`}>
+                <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate(navigationPath, navigationParams)}testID={`${subject.toLowerCase()}`}  accessibilityLabel={`${subject.toLowerCase()}`}>
                     <Image style={[styles.image]} source={imgPath} />
                 </TouchableOpacity >
                 <Text style={styles.subject}>{subject}</Text>
@@ -93,7 +93,7 @@ const HomeScreen: React.FC = () => {
                 <TouchableOpacity onPress={() => navigation.navigate('AboutScreen')}>
                     <Text style={[styles.footerText, { color: Colors.blue, textDecorationLine: 'underline', marginBottom: 30 }]}>Learn More</Text>
                 </TouchableOpacity>
-                <Text style={styles.footerText}><Text style={{ color: Colors.blue }}>Version: </Text>2.2.0</Text>
+                <Text style={styles.footerText}><Text style={{ color: Colors.blue }}>Version: </Text>2.2.2</Text>
                 <Text style={styles.footerText}><Text style={{ color: Colors.blue }}>Developed by: </Text>Texas Instruments</Text>
             </View>
         </View>
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         textAlign: 'center',
-        paddingTop: 10,
+        paddingTop: 5,
         fontSize: 14,
     },
 

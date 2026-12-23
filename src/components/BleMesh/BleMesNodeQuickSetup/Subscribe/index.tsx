@@ -65,7 +65,7 @@ const BleMeshSubscribeModelsScreen: React.FC = ({ route }) => {
             let isConnected = await callMeshModuleFunction('isDeviceConnected', unicastAddr) as boolean;
             if (!isConnected) {
                 Alert.alert("Device disconnected")
-                navigation.navigate('BleMesh', { pop: true })
+                navigation.navigate('BleMesh')
             }
 
         } catch (e) {
@@ -208,7 +208,7 @@ const BleMeshSubscribeModelsScreen: React.FC = ({ route }) => {
                             )}
 
                             <View style={[styles.radioButtonContainer]}>
-                                <TouchableOpacity onPress={() => setUseExistingGroup(!useExistingGroup)} accessibilityLabel="create_new_group">
+                                <TouchableOpacity onPress={() => setUseExistingGroup(!useExistingGroup)} accessibilityLabel="create_new_group" testID="create_new_group">
                                     {!useExistingGroup ? (
                                         <MaterialCommunityIcons name="check-circle" size={20} color={Colors.blue} style={styles.checkIcon} />
                                     ) : (
@@ -229,6 +229,7 @@ const BleMeshSubscribeModelsScreen: React.FC = ({ route }) => {
                                             underlineColor="gray"
                                             activeUnderlineColor={Colors.active}
                                             accessibilityLabel="set_group_name"
+                                            testID="set_group_name"
                                         />
 
                                         <View style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
@@ -245,6 +246,7 @@ const BleMeshSubscribeModelsScreen: React.FC = ({ route }) => {
                                                 underlineColor="gray"
                                                 activeUnderlineColor={Colors.active}
                                                 accessibilityLabel="set_group_address"
+                                                testID="set_group_address"
                                             />
                                         </View>
                                     </View>
@@ -277,6 +279,7 @@ const BleMeshSubscribeModelsScreen: React.FC = ({ route }) => {
                     style={[meshStyles.fab, { opacity: selectedModels.length == 0 ? 0.3 : 1 }]}
                     onPress={handleSubscribeModels}
                     accessibilityLabel="subscribe"
+                    testID="subscribe"
                     disabled={selectedModels.length == 0}
                 >
                     <MaterialCommunityIcons

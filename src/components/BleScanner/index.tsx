@@ -246,6 +246,11 @@ const BleScanner: React.FC<Props> = () => {
   const handleDisconnectedPeripheral = async (event: { peripheral: string; status?: number; domain?: string; code?: number }) => {
     console.log('handleDisconnectedPeripheral', event.peripheral);
 
+    // Remove it from state immediately so the UI updates right away, without waiting for the refresh below.
+    setConnectedPeripherals(prev => 
+      prev.filter(p => p.id.toUpperCase() !== event.peripheral.toUpperCase())
+    );
+
     // wait for peripheral to actually disconnect
     await wait(2000);
     handleConnectedAndBondedPeripherals();
@@ -562,7 +567,7 @@ const BleScanner: React.FC<Props> = () => {
       peripheralId: p.id,
       isBonded: p.isBonded,
       isConnected: p.isConnected,
-    }, { pop: true });
+    });
   };
 
   const toggleAdvertising = useCallback((peripheralId: string) => {
@@ -625,8 +630,8 @@ const BleScanner: React.FC<Props> = () => {
     BleManager.disconnect(peripheralId)
       .then(() => {
         console.log('Peripheral disconnected!');
-        handleConnectedAndBondedPeripherals();
-      })
+         // handleConnectedAndBondedPeripherals();
+              })
       .catch((error) => {
         console.error('Error while disconnecting periheral: ', error);
       });

@@ -152,7 +152,7 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                 text: "Yes",
                 onPress: async () => {
                     await callMeshModuleFunction('removeNodeFromNetwork', unicastAddr);
-                    navigation.navigate('BleMesh', { pop: true });
+                    navigation.navigate('BleMesh');
                 },
                 style: "destructive"
             },
@@ -252,24 +252,24 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                 visible={setupMenuVisible}
                 onDismiss={closeMenu}
                 anchor={
-                    <TouchableOpacity disabled={!isConnected} style={[meshStyles.button, meshStyles.shadow, { marginTop: 0, flexDirection: 'row', opacity: isConnected ? 1 : 0.5 }]} onPress={openMenu} accessibilityLabel="quick_node_setup">
+                    <TouchableOpacity disabled={!isConnected} style={[meshStyles.button, meshStyles.shadow, { marginTop: 0, flexDirection: 'row', opacity: isConnected ? 1 : 0.5 }]} onPress={openMenu} accessibilityLabel="quick_node_setup" testID="quick_node_setup">
                         <MaterialCommunityIcons name="wrench" size={20} color={Colors.blue} />
                         <Text style={[meshStyles.textButton, { color: Colors.blue, marginLeft: 5, fontWeight: '600' }]}>Quick Node Setup</Text>
                     </TouchableOpacity>
                 }
             >
                 {/* https://pictogrammers.com/library/mdi/ */}
-                <Menu.Item onPress={() => { navigation.navigate('BleMeshBindAppKeysScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Bind Application Keys" accessibilityLabel="bind_app_keys" leadingIcon={() => (
+                <Menu.Item onPress={() => { navigation.navigate('BleMeshBindAppKeysScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Bind Application Keys" accessibilityLabel="bind_app_keys" testID="bind_app_keys" leadingIcon={() => (
                     <MaterialCommunityIcons name="link" size={25} />
                 )} />
 
-                <Menu.Item onPress={() => { navigation.navigate('BleMeshSubscribeModelsScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Subscribe" accessibilityLabel="subscribe" leadingIcon={() => (
+                <Menu.Item onPress={() => { navigation.navigate('BleMeshSubscribeModelsScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Subscribe" accessibilityLabel="subscribe" testID="subscribe" leadingIcon={() => (
                     <MaterialCommunityIcons name="bell-plus" size={25} />
                 )} />
-                <Menu.Item onPress={() => { navigation.navigate('BleMeshSetPublicationModelsScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Set Publication" accessibilityLabel="set_publication" leadingIcon={() => (
+                <Menu.Item onPress={() => { navigation.navigate('BleMeshSetPublicationModelsScreen', { unicastAddr: unicastAddr, elements: provisionedNode?.elements }); closeMenu(); }} title="Set Publication" accessibilityLabel="set_publication" testID="set_publication" leadingIcon={() => (
                     <MaterialCommunityIcons name="send-circle-outline" size={25} />
                 )} titleStyle={{}} />
-                <Menu.Item onPress={() => { resetNode(); closeMenu(); }} title="Reset Node" accessibilityLabel="reset_node" leadingIcon={() => (
+                <Menu.Item onPress={() => { resetNode(); closeMenu(); }} title="Reset Node" accessibilityLabel="reset_node" testID="reset_node" leadingIcon={() => (
                     <MaterialCommunityIcons name="refresh" size={25} color={Colors.primary} />
                 )} titleStyle={{ color: Colors.primary }} />
             </Menu >
@@ -278,14 +278,15 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
 
     const DisplayModal = ({ model, element }: { model: Model, element: Element }) => {
         return (
-            <TouchableOpacity style={{ paddingHorizontal: 10 }} disabled={!isConnected} onPress={() => navigateToModalView(element.address, model)}>
+            <TouchableOpacity style={{ paddingHorizontal: 10 }} disabled={!isConnected} onPress={() => navigateToModalView(element.address, model)}
+            accessibilityLabel={`navigate to ${model.name}`} testID={`navigate to ${model.name}`}>
                 <Divider />
                 <View style={[meshStyles.item]}>
                     <View style={{ display: 'flex', flexDirection: 'column' }}>
                         <Text style={[styles.modelName]}>{model.name ?? "Unknown Name"}</Text>
                         <Text style={[styles.modelDesc]}>{model.type}  0x{model.id.toString(16)}</Text>
                     </View>
-                    <MaterialIcons name={"chevron-right"} size={20} style={{ marginLeft: 10 }} accessibilityLabel={`navigate to ${model.name}`} />
+                    <MaterialIcons name={"chevron-right"} size={20} style={{ marginLeft: 10 }} />
                 </View>
             </TouchableOpacity >
         );
@@ -294,11 +295,12 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
     const DisplayElement = ({ element, expand }: { element: Element, expand: boolean }) => {
         return (
             <View style={[meshStyles.optionsBox, { opacity: isConnected ? 1 : 0.5 }]} >
-                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(element.name)} disabled={!isConnected} accessibilityLabel={element.name || ""}>
+                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(element.name)} disabled={!isConnected} accessibilityLabel={element.name || ""} testID={element.name || ""} >
                     <Text style={[meshStyles.subject]}>{element.name}</Text>
-                    <View style={{ display: 'flex', flexDirection: 'row' }}>
+                    <View style={{ display: 'flex', flexDirection: 'row' }}
+                    accessibilityLabel="expand_elements_arrow" testID="expand_elements_arrow">
                         <Text numberOfLines={1} allowFontScaling style={[styles.modelName, { paddingLeft: 10 }]}>{element.models.length} models</Text>
-                        <MaterialIcons name={!expand ? "expand-more" : "expand-less"} size={20} style={{ marginLeft: 10 }} accessibilityLabel="expand_elements_arrow" />
+                        <MaterialIcons name={!expand ? "expand-more" : "expand-less"} size={20} style={{ marginLeft: 10 }} />
 
                     </View>
 
@@ -379,16 +381,16 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
     return (
         <SafeAreaView style={styles.container} edges={Platform.OS == "ios" ? ['left', 'right', 'bottom'] : ['left', 'right']}>
             {/* Header */}
-            <View style={[meshStyles.infoContainer, { backgroundColor: Colors.lightGray }]}>
+            <View style={[meshStyles.infoContainer, { backgroundColor: Colors.lightGray }]} accessibilityLabel="node_title" testID="node_title">
                 <View style={[meshStyles.deviceInfoIconContainer]}>
                     <PeripheralIcon icon={companyNameToBrandIcon(provisionedNode?.company)} size={32} />
                 </View>
                 <Spacing spaceT={10} />
-                <Text style={[meshStyles.deviceName]} accessibilityLabel="node_title">{provisionedNode?.name ?? "Unknown"}</Text>
+                <Text style={[meshStyles.deviceName]} >{provisionedNode?.name ?? "Unknown"}</Text>
             </View>
 
             {/* Data */}
-            <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 10 }}>
+            <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 10, marginBottom: 10 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                     {/* state */}
                     <Text style={{ fontSize: 15 }} >
@@ -397,8 +399,8 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                             Provisioned
                         </Text>
                     </Text>
-                    <TouchableOpacity onPress={onConnectPressed} disabled={isConnectingState} accessibilityLabel="connect_disconnect_button">
-                        <Text style={[meshStyles.textButton, { fontSize: 15 }]}>{isConnectingState ? 'Connecting...' : (isConnected ? 'Disconnect' : 'Connect')}</Text>
+                    <TouchableOpacity onPress={onConnectPressed} disabled={isConnectingState} accessibilityLabel="connect_disconnect_button" testID="connect_disconnect_button" accessible={false}>
+                        <Text style={[meshStyles.textButton, { fontSize: 15 }]}  accessible={true} >{isConnectingState ? 'Connecting...' : (isConnected ? 'Disconnect' : 'Connect')}</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -408,9 +410,9 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                             <View style={[meshStyles.optionsBox]}>
                                 <View style={[meshStyles.item]}>
                                     <Text style={[meshStyles.subject]}>Name</Text>
-                                    <View style={[styles.textIconContainer]}>
-                                        <Text numberOfLines={1} accessibilityLabel="node_name">{provisionedNode?.name ?? "Unknown"}</Text>
-                                        <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditNodeName} disabled={!isConnected} accessibilityLabel="edit_node_name">
+                                    <View style={[styles.textIconContainer]} accessibilityLabel="node_name" testID="node_name">
+                                        <Text numberOfLines={1} accessibilityLabel="node_name" testID="node_name">{provisionedNode?.name ?? "Unknown"}</Text>
+                                        <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditNodeName} disabled={!isConnected} accessibilityLabel="edit_node_name" testID="edit_node_name">
                                             <MaterialIcons name="edit" size={20} style={{ opacity: isConnected ? 1 : 0.2 }} />
                                         </TouchableOpacity>
                                     </View>
@@ -419,7 +421,9 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                                 <Divider />
                                 <View style={[meshStyles.item]}>
                                     <Text style={[meshStyles.subject]}>Unicast address</Text>
-                                    <Text accessibilityLabel="unicast_addr">0x{provisionedNode?.unicastAddress.toString(16).toLocaleUpperCase()}</Text>
+                                    <View accessibilityLabel="unicast_addr" testID="unicast_addr">
+                                        <Text>0x{provisionedNode?.unicastAddress.toString(16).toLocaleUpperCase()}</Text>
+                                    </View>
                                 </View>
                                 <Divider />
                                 <View style={[meshStyles.item]}>
@@ -429,9 +433,9 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                                 <Divider />
                                 <View style={[meshStyles.item]}>
                                     <Text style={[meshStyles.subject]}>Default TTL</Text>
-                                    <View style={{ display: 'flex', flexDirection: 'row' }}>
-                                        <Text numberOfLines={1} allowFontScaling style={{ paddingLeft: 10 }} accessibilityLabel="default_ttl">{provisionedNode?.ttl}</Text>
-                                        <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditTtl} disabled={!isConnected} accessibilityLabel="edit_node_ttl">
+                                    <View style={{ display: 'flex', flexDirection: 'row' }} accessibilityLabel="default_ttl" testID="default_ttl">
+                                        <Text numberOfLines={1} allowFontScaling style={{ paddingLeft: 10 }} >{provisionedNode?.ttl}</Text>
+                                        <TouchableOpacity style={{ marginLeft: 10 }} onPress={onPressEditTtl} disabled={!isConnected} accessibilityLabel="edit_node_ttl" testID="edit_node_ttl">
                                             <MaterialIcons name="edit" size={20} style={{ opacity: isConnected ? 1 : 0.2 }} />
                                         </TouchableOpacity>
                                     </View>
@@ -465,11 +469,11 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                                 <Divider />
 
                                 {/* Network Keys */}
-                                <View style={[meshStyles.item]}>
+                                <View style={[meshStyles.item]} >
                                     <Text style={[meshStyles.subject]}>Network keys</Text>
-                                    <View style={{ display: 'flex', flexDirection: 'row' }}>
-                                        <Text accessibilityLabel="number_network_keys">{provisionedNode?.addedNetworkKeysNum}</Text>
-                                        <TouchableOpacity onPress={onPressEditNetworkKeys} disabled={!isConnected} accessibilityLabel="edit_network_keys">
+                                    <View style={{ display: 'flex', flexDirection: 'row' }} accessibilityLabel="number_network_keys" testID="number_network_keys">
+                                        <Text >{provisionedNode?.addedNetworkKeysNum}</Text>
+                                        <TouchableOpacity onPress={onPressEditNetworkKeys} disabled={!isConnected} accessibilityLabel="edit_network_keys" testID="edit_network_keys">
                                             <MaterialIcons name="edit" size={20} style={{ opacity: isConnected ? 1 : 0.2, marginLeft: 10 }} />
                                         </TouchableOpacity>
                                     </View>
@@ -480,9 +484,9 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
                                 {/* Application Keys */}
                                 <View style={[meshStyles.item]}>
                                     <Text style={[meshStyles.subject]}>Application keys</Text>
-                                    <View style={{ display: 'flex', flexDirection: 'row' }}>
-                                        <Text accessibilityLabel="number_app_keys">{provisionedNode?.addedApplicationKeysNum}</Text>
-                                        <TouchableOpacity onPress={onPressEditAppKeys} disabled={!isConnected} accessibilityLabel="edit_application_keys">
+                                    <View style={{ display: 'flex', flexDirection: 'row' }} accessibilityLabel="number_app_keys" testID="number_app_keys">
+                                        <Text >{provisionedNode?.addedApplicationKeysNum}</Text>
+                                        <TouchableOpacity onPress={onPressEditAppKeys} disabled={!isConnected} accessibilityLabel="edit_application_keys" testID="edit_application_keys">
                                             <MaterialIcons name="edit" size={20} style={{ opacity: isConnected ? 1 : 0.2, marginLeft: 10 }} />
                                         </TouchableOpacity>
                                     </View>
@@ -504,7 +508,7 @@ const BleMeshConfigureNode: React.FC<Props> = ({ route }) => {
 
                         <View style={[styles.row, styles.actionButtons]}>
                             {QuickNodeSetupMenu()}
-                            <TouchableOpacity accessibilityLabel="remove_node" style={[meshStyles.button, meshStyles.shadow, { marginTop: 0, flexDirection: 'row' }]} onPress={removeNodeFromNetwork}>
+                            <TouchableOpacity accessibilityLabel="remove_node" testID="remove_node"style={[meshStyles.button, meshStyles.shadow, { marginTop: 0, flexDirection: 'row' }]} onPress={removeNodeFromNetwork}>
                                 <MaterialCommunityIcons name="delete-outline" size={20} color={Colors.primary} />
                                 <Text style={[meshStyles.textButton, { color: Colors.primary, marginLeft: 5, fontWeight: '600' }]}>Remove Node</Text>
                             </TouchableOpacity>

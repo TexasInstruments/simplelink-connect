@@ -57,6 +57,7 @@ const StressTestScenario: React.FC = ({ }) => {
     const stopScanSubscription = useRef<EventSubscription | null>(null);
     const discoverSubscription = useRef<EventSubscription | null>(null);
     const charValueSubscription = useRef<EventSubscription | null>(null);
+    const isDiscovering = useRef<boolean>(false);
 
     const connectionPromises: Promise<void>[] = [];
 
@@ -524,6 +525,8 @@ const StressTestScenario: React.FC = ({ }) => {
         console.log(peripheral.id)
         // Founded the requested peripheral
         if (peripheral.name?.toLocaleLowerCase() === currentDevice.value.toLocaleLowerCase() || peripheral.advertising.localName?.toLocaleLowerCase() === currentDevice.value.toLocaleLowerCase()) {
+            if (isDiscovering.current) { return; }
+            isDiscovering.current = true;
             addLog('Found requested peripheral!', LogLevel.SUCCESS);
             increaseProgress(steps.current, StepsIDs.scan, 1);
 
@@ -696,9 +699,12 @@ const StressTestScenario: React.FC = ({ }) => {
 
         if (loopNum === 0) { return }
 
+        isDiscovering.current = false;
         setLoopFinished(false);
         addLog('Loop number: ' + loopNum, LogLevel.INFO);
 
+        stopScanSubscription.current?.remove();
+        discoverSubscription.current?.remove();
         stopScanSubscription.current = BleManager.onStopScan(handleStopScan);
         discoverSubscription.current = BleManager.onDiscoverPeripheral(handleDiscoverPeripheral);
 

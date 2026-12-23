@@ -172,11 +172,11 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
         if (!appKey) return null;
         return (
             <View style={[styles.dataContainer,]} key={keyIndex}>
-                <View style={{ display: 'flex', flexDirection: 'column' }}>
-                    <Text style={[styles.name]} accessibilityLabel={appKey?.name}>{appKey?.name}</Text>
+                <View style={{ display: 'flex', flexDirection: 'column' }} accessibilityLabel={appKey?.name} testID={appKey?.name}>
+                    <Text style={[styles.name]} >{appKey?.name}</Text>
                     <Text style={[styles.val]}>{appKey?.key}</Text>
                 </View>
-                <TouchableOpacity onPress={() => unbindAppKey(keyIndex)} accessibilityLabel="remove_app_key">
+                <TouchableOpacity onPress={() => unbindAppKey(keyIndex)} accessibilityLabel="remove_app_key" testID="remove_app_key">
                     <FontAwesome5 name="trash-alt" size={20} color={Colors.primary} />
                 </TouchableOpacity>
             </View>
@@ -220,7 +220,7 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                         {/* Bind Application Key */}
                         <View style={{ display: 'flex', justifyContent: 'space-between', flexDirection: 'row', backgroundColor: Colors.lightGray }}>
                             <Text style={[styles.title]}>Bound Application Keys</Text>
-                            <TouchableOpacity onPress={() => setIsBindAppKeyModalVisible(true)} disabled={!model.isBindingSupported} accessibilityLabel="bind_key">
+                            <TouchableOpacity onPress={() => setIsBindAppKeyModalVisible(true)} disabled={!model.isBindingSupported}  accessibilityLabel="bind_key" testID="bind_key">
                                 <Text style={[meshStyles.textButton,
                                 { opacity: !model.isBindingSupported ? 0.4 : 1 }
                                 ]}>Bind key</Text>
@@ -230,8 +230,8 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                             <DisplayBoundKey key={index} keyIndex={appIndex} />
                         ))}
                         {boundApplicationsKeys.length === 0 && (
-                            <View style={[styles.dataContainer]}>
-                                <Text style={[styles.name]} accessibilityLabel="no_keys">No keys</Text>
+                            <View style={[styles.dataContainer]} accessibilityLabel="no_keys" testID="no_keys">
+                                <Text style={[styles.name]} >No keys</Text>
                             </View>
                         )}
 
@@ -243,6 +243,7 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                                     onPress={() => setIsPublicationModalVisible(true)}
                                     disabled={boundApplicationsKeys.length === 0 || !model.isPublishSupported}
                                     accessibilityLabel="set_publication"
+                                    testID="set_publication"
                                 >
                                     <Text
                                         style={[
@@ -257,9 +258,9 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                             {publicSettings ? (
                                 <View style={[styles.publishContainer]}>
                                     <View style={[styles.publishContainer]}>
-                                        <View style={[meshStyles.item, { height: 50 }]}>
+                                        <View style={[meshStyles.item, { height: 50 }]} accessibilityLabel="address_publication" testID="address_publication">
                                             <Text style={[meshStyles.subject]} >Address</Text>
-                                            <Text accessibilityLabel="address_publication">0x{(publicSettings.publishAddress ?? 0).toString(16).toLocaleUpperCase()}</Text>
+                                            <Text>0x{(publicSettings.publishAddress ?? 0).toString(16).toLocaleUpperCase()}</Text>
                                         </View>
                                         <Divider />
                                         <View style={[meshStyles.item, { height: 50 }]}>
@@ -301,7 +302,7 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                                             }
                                         </View>
                                         <TouchableOpacity style={[styles.removeButton]} onPress={removePublication}
-                                            accessibilityLabel="remove_publication">
+                                            accessibilityLabel="remove_publication" testID="remove_publication">
                                             <Text style={[styles.removeText]}>Remove Publication</Text>
                                             <FontAwesome5 name="trash-alt" size={16} color={Colors.primary} />
                                         </TouchableOpacity>
@@ -324,6 +325,7 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                                     onPress={() => setIsSubscriptionModalVisible(true)}
                                     disabled={boundApplicationsKeys.length === 0 || !model.isSubscribeSupported}
                                     accessibilityLabel="subscribe"
+                                    testID="subscribe"
                                 >
                                     <Text
                                         style={[
@@ -341,9 +343,9 @@ export const GenericModelView: React.FC<Props> = ({ route }: any) => {
                                 </View>
                             ) : (
                                 subscriptionList.map((subscription, index) => (
-                                    <View style={[styles.dataContainer, { marginBottom: 5 }]} key={index}>
-                                        <Text style={[styles.name]} accessibilityLabel="subscription_output">0x{subscription.toString(16).toLocaleUpperCase()}</Text>
-                                        <TouchableOpacity onPress={() => unsubscribe(index)} accessibilityLabel="unsubscribe">
+                                    <View style={[styles.dataContainer, { marginBottom: 5 }]} key={index} accessibilityLabel="subscription_output" testID="subscription_output">
+                                        <Text style={[styles.name]}>0x{subscription.toString(16).toLocaleUpperCase()}</Text>
+                                        <TouchableOpacity onPress={() => unsubscribe(index)} accessibilityLabel="unsubscribe" testID="unsubscribe">
                                             <FontAwesome5 name="trash-alt" size={16} color={Colors.primary} />
                                         </TouchableOpacity>
                                     </View>

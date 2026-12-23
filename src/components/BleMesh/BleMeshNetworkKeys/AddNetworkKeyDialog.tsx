@@ -89,6 +89,7 @@ export const AddNetworkKeyDialog: React.FC<Props> = ({ visible, setNetKeys, netK
                             activeOutlineColor={Colors.active}
                             numberOfLines={1}
                             multiline={false}
+                            testID="name"
                             accessibilityLabel="name"
                         />
                         <TextInput
@@ -107,8 +108,8 @@ export const AddNetworkKeyDialog: React.FC<Props> = ({ visible, setNetKeys, netK
                             <TouchableOpacity onPress={() => setModalVisible(!visible)}>
                                 <Text style={[meshStyles.modalTextButton]}>Close</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity onPress={() => { addNewKey(); setModalVisible(false); }} accessibilityLabel="save">
-                                <Text style={[meshStyles.modalTextButton]}>Save</Text>
+                            <TouchableOpacity onPress={() => { addNewKey(); setModalVisible(false); }} testID="save" accessibilityLabel="save">
+                                <Text style={styles.saveText}>Save</Text>
                             </TouchableOpacity>
                         </View>
                     </ScrollView>

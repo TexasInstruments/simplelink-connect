@@ -56,11 +56,11 @@ const StatusesPopup: React.FC<ModelSelectionListProps> = ({
                         horizontal={false}
                     />
                     <View style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-                        <TouchableOpacity onPress={() => setIsVisible(false)} accessibilityLabel="close" style={[meshStyles.button, { alignSelf: 'flex-end', marginTop: 30 }]}>
+                        <TouchableOpacity onPress={() => setIsVisible(false)} accessibilityLabel="close" testID="close" style={[meshStyles.button, { alignSelf: 'flex-end', marginTop: 30 }]}>
                             <Text style={meshStyles.textButton}>Close</Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity onPress={() => { setIsVisible(false); navigation.navigate('BleMeshConfigureNode', { unicastAddr: unicastAddr, isConnecting: false }, { pop: true }) }} style={[meshStyles.button, { alignSelf: 'flex-end', marginTop: 30 }]}>
+                        <TouchableOpacity onPress={() => { setIsVisible(false); navigation.navigate('BleMeshConfigureNode', { unicastAddr: unicastAddr, isConnecting: false }) }} style={[meshStyles.button, { alignSelf: 'flex-end', marginTop: 30 }]}>
                             <Text style={meshStyles.textButton}>Done</Text>
                         </TouchableOpacity>
                     </View>

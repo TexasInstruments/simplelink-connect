@@ -241,7 +241,8 @@ const BleMeshProxies: React.FC = () => {
                                     onValueChange={() => {
                                         toggleSelection(item.value)
                                     }}
-                                    accessibilityLabel={item.label} />
+                                    accessibilityLabel={item.label} 
+                                    testID={item.label}/>
                                 <Text style={styles.textOption}>
                                     {item.label} (0x{item.value.toString(16).toUpperCase()})
                                 </Text>
@@ -255,7 +256,7 @@ const BleMeshProxies: React.FC = () => {
                         <TouchableOpacity onPress={() => setIsModalVisible(false)}>
                             <Text style={[meshStyles.textButton, { fontSize: 16 }]}>Cancel</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={onModalDone} accessibilityLabel="done">
+                        <TouchableOpacity onPress={onModalDone} accessibilityLabel="done" testID="done">
                             <Text style={[meshStyles.textButton, { fontSize: 16 }]}>Done</Text>
                         </TouchableOpacity>
 
@@ -326,6 +327,7 @@ const BleMeshProxies: React.FC = () => {
                                 placeholder="Select Type"
                                 value={selectedFilterType}
                                 accessibilityLabel="filter_type"
+                                testID="filter_type"
                                 onChange={(item) => {
                                     setSelectedFilterType(item.value);
                                     updateFilterType(item.value);
@@ -336,7 +338,7 @@ const BleMeshProxies: React.FC = () => {
                         <View style={{ flexDirection: 'column' }}>
                             <View style={[styles.row, { marginBottom: 5 }]}>
                                 <Text style={styles.label}>Filter Addresses</Text>
-                                <TouchableOpacity onPress={openModal} disabled={selectedFilterType == null} style={{ opacity: selectedFilterType == null ? 0.5 : 1 }} accessibilityLabel="proxy_add_address">
+                                <TouchableOpacity onPress={openModal} disabled={selectedFilterType == null} style={{ opacity: selectedFilterType == null ? 0.5 : 1 }} accessibilityLabel="proxy_add_address" testID="proxy_add_address">
                                     <Text style={meshStyles.textButton}>Add address</Text>
                                 </TouchableOpacity>
                             </View>
@@ -370,10 +372,11 @@ const BleMeshProxies: React.FC = () => {
                             onDismiss={() => setStatusVisible(false)}
                             duration={5000}
                             accessibilityLabel="snack_bar"
+                            testID="snack_bar"
                         >
                             <View style={{ flexDirection: 'row' }}>
                                 <MaterialIcons name="info" size={20} color={'white'} />
-                                <Text style={{ alignSelf: 'center', textAlignVertical: 'center', marginLeft: 5, fontWeight: '600', color: 'white' }} accessibilityLabel={status}>
+                                <Text style={{ alignSelf: 'center', textAlignVertical: 'center', marginLeft: 5, fontWeight: '600', color: 'white' }} accessibilityLabel={status} testID={status}>
                                     {status}
                                 </Text>
                             </View>

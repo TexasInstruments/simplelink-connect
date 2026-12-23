@@ -261,7 +261,7 @@ const BleDevice: React.FC<BleDeviceProps> = ({ peripheralId, ...props }) => {
 
       return () => {
         clearTimeout(connectTimeout.current!);
-        // disconnectSubscription.current?.remove();
+        disconnectSubscription.current?.remove();
         if (Platform.OS === 'android') {
           bondSubscription.current?.remove();
         }

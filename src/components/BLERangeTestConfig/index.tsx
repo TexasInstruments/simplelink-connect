@@ -118,6 +118,16 @@ const BLERangeTestConfig: React.FC<Props> = ({ peripheralId }) => {
 
             // Start notifications on data_out_char
             try {
+                // Request higher MTU for longer PHY descriptions
+                if (Platform.OS === 'android') {
+                    try {
+                        let mtu = await BleManager.requestMTU(peripheralId, 128);
+                        console.log('Requested MTU 128, got:', mtu);
+                    } catch (err) {
+                        console.log('MTU request failed:', err);
+                    }
+                }
+
                 await BleManager.startNotification(peripheralId, TI_TERMINAL_SERVICE.uuid, TI_TERMINAL_SERVICE.data_out_char);
                 console.log('Started notifications on data_out_char');
 
@@ -682,7 +692,7 @@ const BLERangeTestConfig: React.FC<Props> = ({ peripheralId }) => {
                         )}
 
                         {/* Frequency */}
-                        <Text style={[styles.title]} allowFontScaling adjustsFontSizeToFit numberOfLines={1}>Frequency</Text>
+                        <Text style={[styles.title]} allowFontScaling adjustsFontSizeToFit numberOfLines={1}>Frequency (Hz)</Text>
                         <View style={[styles.optionBox]}>
                             <TextInput
                                 editable

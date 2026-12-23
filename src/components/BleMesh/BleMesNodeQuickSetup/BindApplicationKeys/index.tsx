@@ -57,7 +57,7 @@ const BleMeshBindAppKeysScreen: React.FC = ({ route }) => {
             let isConnected = await callMeshModuleFunction('isDeviceConnected', unicastAddr) as boolean;
             if (!isConnected) {
                 Alert.alert("Device disconnected")
-                navigation.navigate('BleMesh', { pop: true })
+                navigation.navigate('BleMesh')
             }
 
         } catch (e) {
@@ -116,6 +116,7 @@ const BleMeshBindAppKeysScreen: React.FC = ({ route }) => {
                         value={selectedApplicationKeyIdx}
                         onChange={(item) => setSelectedApplicationKeyIdx(item.index)}
                         accessibilityLabel="set_app_key"
+                        testID="set_app_key"
                     />
                 </View>
 
@@ -140,6 +141,7 @@ const BleMeshBindAppKeysScreen: React.FC = ({ route }) => {
                 <TouchableOpacity
                     onPress={handleBindModels}
                     accessibilityLabel="bind"
+                    testID="bind"
                     style={[meshStyles.fab, { opacity: selectedModels.length == 0 ? 0.3 : 1 }]}
                     disabled={selectedModels.length == 0}
                 >

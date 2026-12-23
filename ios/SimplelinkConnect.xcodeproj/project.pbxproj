@@ -12,7 +12,6 @@
 		226FCC0A2981A8F400671080 /* ti.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 226FCC092981A8F300671080 /* ti.ttf */; };
 		30E9162876C08EAFBC446C94 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9F7B09C82350D0C3AA91358F /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		40FDF7D962AE1AA5F5576D10 /* libPods-SimplelinkConnect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 93D07A094CBD5ACBF76F66F9 /* libPods-SimplelinkConnect.a */; };
 		505B299C2CA14A8900359C16 /* MeshModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505B299B2CA14A8900359C16 /* MeshModule.swift */; };
 		505B299E2CA14B3B00359C16 /* NativeModulesBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 505B299D2CA14B3B00359C16 /* NativeModulesBridge.m */; };
 		506231F02E546FF200AB6483 /* DFUModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506231EF2E546FF200AB6483 /* DFUModule.swift */; };
@@ -24,7 +23,6 @@
 		50CB78202D2E75B6009EEEF8 /* VendorMessageSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50CB781F2D2E75B6009EEEF8 /* VendorMessageSet.swift */; };
 		50E2BD332D67557200DE5856 /* QuickSetupNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E2BD322D67557200DE5856 /* QuickSetupNode.swift */; };
 		50E2BD352D67573000DE5856 /* MeshTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E2BD342D67573000DE5856 /* MeshTask.swift */; };
-		50EB857F2EFD4E33007912E9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB857E2EFD4E2E007912E9 /* AppDelegate.swift */; };
 		50F3173C2CEF692900DDCD4D /* NetworkConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F3173B2CEF692900DDCD4D /* NetworkConnection.swift */; };
 		50F3173E2CEF6AEF00DDCD4D /* AppDelegateMesh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F3173D2CEF6AEF00DDCD4D /* AppDelegateMesh.swift */; };
 		50F317442CEF739A00DDCD4D /* BMGenericDefaultTransitionTimeServerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F317432CEF739A00DDCD4D /* BMGenericDefaultTransitionTimeServerDelegate.swift */; };
@@ -40,6 +38,9 @@
 		50F317582CEF7E1000DDCD4D /* BMGenericLevelClientDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F317572CEF7E1000DDCD4D /* BMGenericLevelClientDelegate.swift */; };
 		50F3175A2CEF7E3B00DDCD4D /* BMLightLCClientDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50F317592CEF7E3B00DDCD4D /* BMLightLCClientDelegate.swift */; };
 		50FD53DE2CE5FC0200FF61F3 /* BleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FD53DD2CE5FC0200FF61F3 /* BleManager.swift */; };
+		AA11BB22CC33DD44EE55FF01 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE55FF00 /* AppDelegate.swift */; };
+		B2F087E040931911D4619733 /* libPods-SimplelinkConnect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AA03B37E7C69FF7B426C051 /* libPods-SimplelinkConnect.a */; };
+		BB11BB22CC33DD44EE55FF01 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11BB22CC33DD44EE55FF00 /* SceneDelegate.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		E37FFC7F1252D000573BF172 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A67F0382BC67F949E2A78D7 /* ExpoModulesProvider.swift */; };
 		F24099C8AD2B49A8B3678E06 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF535B777054E49891D465B /* noop-file.swift */; };
@@ -48,17 +49,18 @@
 /* Begin PBXFileReference section */
 		008F07F21AC5B25A0029DE68 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* SimpleLinkConnect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimpleLinkConnect.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = SimplelinkConnect/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = SimplelinkConnect/Info.plist; sourceTree = "<group>"; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = SimpleLinkConnect/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = SimpleLinkConnect/Info.plist; sourceTree = "<group>"; };
 		1FBC7E4F2ABDC82C00652064 /* brands.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = brands.ttf; path = ../../../src/assets/fonts/brands.ttf; sourceTree = "<group>"; };
 		226FCC092981A8F300671080 /* ti.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = ti.ttf; path = ../../../src/assets/fonts/ti.ttf; sourceTree = "<group>"; };
 		2A67F0382BC67F949E2A78D7 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-SimplelinkConnect/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		499769CDCDE272D0AF2977E5 /* Pods-SimplelinkConnect.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SimplelinkConnect.release.xcconfig"; path = "Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect.release.xcconfig"; sourceTree = "<group>"; };
 		505B299B2CA14A8900359C16 /* MeshModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshModule.swift; sourceTree = "<group>"; };
 		505B299D2CA14B3B00359C16 /* NativeModulesBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NativeModulesBridge.m; sourceTree = "<group>"; };
 		505B299F2CA14D6700359C16 /* MeshModule-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MeshModule-Bridging-Header.h"; sourceTree = "<group>"; };
 		506231EF2E546FF200AB6483 /* DFUModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DFUModule.swift; sourceTree = "<group>"; };
 		508B4F8A2F45FBC600AE07CE /* BleAdvertiserModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleAdvertiserModule.swift; sourceTree = "<group>"; };
-		509F66472E71A0C60038D76C /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = SimplelinkConnect/Images.xcassets; sourceTree = "<group>"; };
+		509F66472E71A0C60038D76C /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = SimpleLinkConnect/Images.xcassets; sourceTree = "<group>"; };
 		50AC56B32E3673500080B3BA /* ModelExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelExtension.swift; sourceTree = "<group>"; };
 		50AC56B82E3677B60080B3BA /* UInt16Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UInt16Extension.swift; sourceTree = "<group>"; };
 		50C8E9D92CE0B4EE004E00A7 /* CompanyIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyIdentifiers.swift; sourceTree = "<group>"; };
@@ -66,7 +68,6 @@
 		50CB781F2D2E75B6009EEEF8 /* VendorMessageSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorMessageSet.swift; sourceTree = "<group>"; };
 		50E2BD322D67557200DE5856 /* QuickSetupNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSetupNode.swift; sourceTree = "<group>"; };
 		50E2BD342D67573000DE5856 /* MeshTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshTask.swift; sourceTree = "<group>"; };
-		50EB857E2EFD4E2E007912E9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		50F3173B2CEF692900DDCD4D /* NetworkConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkConnection.swift; sourceTree = "<group>"; };
 		50F3173D2CEF6AEF00DDCD4D /* AppDelegateMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegateMesh.swift; sourceTree = "<group>"; };
 		50F317432CEF739A00DDCD4D /* BMGenericDefaultTransitionTimeServerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMGenericDefaultTransitionTimeServerDelegate.swift; sourceTree = "<group>"; };
@@ -82,12 +83,13 @@
 		50F317572CEF7E1000DDCD4D /* BMGenericLevelClientDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMGenericLevelClientDelegate.swift; sourceTree = "<group>"; };
 		50F317592CEF7E3B00DDCD4D /* BMLightLCClientDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMLightLCClientDelegate.swift; sourceTree = "<group>"; };
 		50FD53DD2CE5FC0200FF61F3 /* BleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleManager.swift; sourceTree = "<group>"; };
-		6CF535B777054E49891D465B /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "SimplelinkConnect/noop-file.swift"; sourceTree = "<group>"; };
-		91E1D7FE81BA17D218D8897A /* Pods-SimplelinkConnect.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SimplelinkConnect.release.xcconfig"; path = "Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect.release.xcconfig"; sourceTree = "<group>"; };
-		93D07A094CBD5ACBF76F66F9 /* libPods-SimplelinkConnect.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SimplelinkConnect.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F7B09C82350D0C3AA91358F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = SimplelinkConnect/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		A30622846A05B3DC895C0399 /* Pods-SimplelinkConnect.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SimplelinkConnect.debug.xcconfig"; path = "Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect.debug.xcconfig"; sourceTree = "<group>"; };
-		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = SimplelinkConnect/SplashScreen.storyboard; sourceTree = "<group>"; };
+		6CF535B777054E49891D465B /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "SimpleLinkConnect/noop-file.swift"; sourceTree = "<group>"; };
+		7E7604231F6C3C89EBEF1D7D /* Pods-SimplelinkConnect.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SimplelinkConnect.debug.xcconfig"; path = "Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect.debug.xcconfig"; sourceTree = "<group>"; };
+		9AA03B37E7C69FF7B426C051 /* libPods-SimplelinkConnect.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SimplelinkConnect.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F7B09C82350D0C3AA91358F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = SimpleLinkConnect/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE55FF00 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = SimplelinkConnect/AppDelegate.swift; sourceTree = "<group>"; };
+		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = SimpleLinkConnect/SplashScreen.storyboard; sourceTree = "<group>"; };
+		BB11BB22CC33DD44EE55FF00 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = SimplelinkConnect/SceneDelegate.swift; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -97,7 +99,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				40FDF7D962AE1AA5F5576D10 /* libPods-SimplelinkConnect.a in Frameworks */,
+				B2F087E040931911D4619733 /* libPods-SimplelinkConnect.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,7 +125,8 @@
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
 				6CF535B777054E49891D465B /* noop-file.swift */,
 				9F7B09C82350D0C3AA91358F /* PrivacyInfo.xcprivacy */,
-				50EB857E2EFD4E2E007912E9 /* AppDelegate.swift */,
+				AA11BB22CC33DD44EE55FF00 /* AppDelegate.swift */,
+				BB11BB22CC33DD44EE55FF00 /* SceneDelegate.swift */,
 			);
 			name = SimplelinkConnect;
 			sourceTree = "<group>";
@@ -142,7 +145,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				93D07A094CBD5ACBF76F66F9 /* libPods-SimplelinkConnect.a */,
+				9AA03B37E7C69FF7B426C051 /* libPods-SimplelinkConnect.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -195,8 +198,8 @@
 		652907890F28D5E7018534FD /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				A30622846A05B3DC895C0399 /* Pods-SimplelinkConnect.debug.xcconfig */,
-				91E1D7FE81BA17D218D8897A /* Pods-SimplelinkConnect.release.xcconfig */,
+				7E7604231F6C3C89EBEF1D7D /* Pods-SimplelinkConnect.debug.xcconfig */,
+				499769CDCDE272D0AF2977E5 /* Pods-SimplelinkConnect.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -244,7 +247,7 @@
 				BB2F792C24A3F905000567C9 /* Expo.plist */,
 			);
 			name = Supporting;
-			path = SimplelinkConnect/Supporting;
+			path = SimpleLinkConnect/Supporting;
 			sourceTree = "<group>";
 		};
 		C7306E51E575505C74021AE3 /* ExpoModulesProviders */ = {
@@ -262,14 +265,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "SimplelinkConnect" */;
 			buildPhases = (
-				BCD082D38E263F008EA66477 /* [CP] Check Pods Manifest.lock */,
+				49AEE9B41D291DD3786477B5 /* [CP] Check Pods Manifest.lock */,
 				84E3D6F05A30820554328BF7 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				2640C9B7E4391FCF4BB6F7F5 /* [CP] Copy Pods Resources */,
-				2425CF675216AD0FD15CBC82 /* [CP] Embed Pods Frameworks */,
+				DFFFE271F1FF85F23020C665 /* [CP] Embed Pods Frameworks */,
+				0B9F8DD8B8CD6043F16C1A80 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -347,29 +350,7 @@
 			shellPath = /bin/sh;
 			shellScript = "if [[ -f \"$PODS_ROOT/../.xcode.env\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env\"\nfi\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n# The project root by default is one level up from the ios directory\nexport PROJECT_ROOT=\"$PROJECT_DIR\"/..\n\nif [[ \"$CONFIGURATION\" = *Debug* ]]; then\n  export SKIP_BUNDLING=1\nfi\nif [[ -z \"$ENTRY_FILE\" ]]; then\n  # Set the entry JS file using the bundler's entry resolution.\n  export ENTRY_FILE=\"$(\"$NODE_BINARY\" -e \"require('expo/scripts/resolveAppEntry')\" \"$PROJECT_ROOT\" ios absolute | tail -n 1)\"\nfi\n\nif [[ -z \"$CLI_PATH\" ]]; then\n  # Use Expo CLI\n  export CLI_PATH=\"$(\"$NODE_BINARY\" --print \"require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })\")\"\nfi\nif [[ -z \"$BUNDLE_COMMAND\" ]]; then\n  # Default Expo CLI command for bundling\n  export BUNDLE_COMMAND=\"export:embed\"\nfi\n\n# Source .xcode.env.updates if it exists to allow\n# SKIP_BUNDLING to be unset if needed\nif [[ -f \"$PODS_ROOT/../.xcode.env.updates\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.updates\"\nfi\n# Source local changes to allow overrides\n# if needed\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'\"`\n\n";
 		};
-		2425CF675216AD0FD15CBC82 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect-frameworks.sh",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/React.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ReactNativeDependencies.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		2640C9B7E4391FCF4BB6F7F5 /* [CP] Copy Pods Resources */ = {
+		0B9F8DD8B8CD6043F16C1A80 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -435,6 +416,28 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		49AEE9B41D291DD3786477B5 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-SimplelinkConnect-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		84E3D6F05A30820554328BF7 /* [Expo] Configure project */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -459,26 +462,26 @@
 			shellPath = /bin/sh;
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-SimplelinkConnect/expo-configure-project.sh\"\n";
 		};
-		BCD082D38E263F008EA66477 /* [CP] Check Pods Manifest.lock */ = {
+		DFFFE271F1FF85F23020C665 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputFileListPaths = (
-			);
 			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
+				"${PODS_ROOT}/Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
 			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
+			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SimplelinkConnect-checkManifestLockResult.txt",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/React.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ReactNativeDependencies.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SimplelinkConnect/Pods-SimplelinkConnect-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -492,7 +495,6 @@
 				50CB78202D2E75B6009EEEF8 /* VendorMessageSet.swift in Sources */,
 				50C8E9DA2CE0B4EE004E00A7 /* CompanyIdentifiers.swift in Sources */,
 				50E2BD332D67557200DE5856 /* QuickSetupNode.swift in Sources */,
-				50EB857F2EFD4E33007912E9 /* AppDelegate.swift in Sources */,
 				50F317582CEF7E1000DDCD4D /* BMGenericLevelClientDelegate.swift in Sources */,
 				50F3174C2CEF758D00DDCD4D /* BMSensorClientDelegate.swift in Sources */,
 				50F317482CEF74A100DDCD4D /* BMSceneServerDelegate.swift in Sources */,
@@ -517,6 +519,8 @@
 				F24099C8AD2B49A8B3678E06 /* noop-file.swift in Sources */,
 				505B299E2CA14B3B00359C16 /* NativeModulesBridge.m in Sources */,
 				E37FFC7F1252D000573BF172 /* ExpoModulesProvider.swift in Sources */,
+				AA11BB22CC33DD44EE55FF01 /* AppDelegate.swift in Sources */,
+				BB11BB22CC33DD44EE55FF01 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -525,7 +529,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A30622846A05B3DC895C0399 /* Pods-SimplelinkConnect.debug.xcconfig */;
+			baseConfigurationReference = 7E7604231F6C3C89EBEF1D7D /* Pods-SimplelinkConnect.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -613,7 +617,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -636,7 +640,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 91E1D7FE81BA17D218D8897A /* Pods-SimplelinkConnect.release.xcconfig */;
+			baseConfigurationReference = 499769CDCDE272D0AF2977E5 /* Pods-SimplelinkConnect.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -719,7 +723,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -792,7 +796,7 @@
 					"$(inherited)",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SDKROOT)/usr/lib/swift\"$(inherited)\"";
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.2;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (

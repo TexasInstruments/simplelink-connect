@@ -237,6 +237,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                         setSelectedAddress(item.value.toString(16));
                                     }}
                                     accessibilityLabel="address_type"
+                                    testID="address_type"
                                 />
                             </View>
 
@@ -252,6 +253,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                         activeOutlineColor={Colors.active}
                                         disabled={selectedAddressType?.label !== 'Unicast Address'}
                                         accessibilityLabel="insert_publish_address"
+                                        testID="insert_publish_address"
                                     />
                                 </View>
                             )}
@@ -312,7 +314,8 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                             value="second"
                                             status={!useExistingGroup ? 'checked' : 'unchecked'}
                                             onPress={() => setUseExistingGroup(false)}
-                                            accessibilityLabel="create_new_group" />
+                                            accessibilityLabel="create_new_group" 
+                                            testID="create_new_group"/>
 
                                     </View>
                                     <Text>Create new group to subscribe</Text>
@@ -331,6 +334,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                                 underlineColor="gray"
                                                 activeOutlineColor={Colors.active}
                                                 accessibilityLabel="set_group_name"
+                                                testID="set_group_name"
                                             />
 
                                             <Text style={styles.label}>Address</Text>
@@ -344,6 +348,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                                     underlineColor="gray"
                                                     activeOutlineColor={Colors.active}
                                                     accessibilityLabel="set_group_address"
+                                                    testID="set_group_address"
                                                 />
                                             </View>
                                         </View>
@@ -367,6 +372,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                             value={selectedBoundKey}
                             onChange={(item) => setSelectedBoundKey(item)}
                             accessibilityLabel={selectedBoundKey?.name}
+                            testID={selectedBoundKey?.name}
                         />
                         {/* TTL */}
                         <View style={{ flex: 1 }}>
@@ -381,6 +387,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                 underlineColor="gray"
                                 activeOutlineColor={Colors.active}
                                 accessibilityLabel="set_ttl"
+                                testID="set_ttl"
                             />
                         </View>
 
@@ -406,6 +413,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                     value={publishPeriodResolution}
                                     onChange={(item) => setPublishPeriodResolution(item.name)}
                                     accessibilityLabel='resolution'
+                                    testID="resolution"
                                     dropdownPosition='top'
 
                                 />
@@ -423,6 +431,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                     activeOutlineColor={Colors.active}
                                     disabled={publishPeriodResolution == 'disabled'}
                                     accessibilityLabel="set_publish_period_interval"
+                                    testID="set_publish_period_interval"
                                 />
                             </View>
 
@@ -452,6 +461,7 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                     value={publishRetransmissionCount}
                                     onChange={(item) => setPublishRetransmissionCount(item.value)}
                                     accessibilityLabel="set_retransmission_count"
+                                    testID="set_retransmission_count"
                                     dropdownPosition='top'
                                 />
                             </View>
@@ -467,16 +477,17 @@ export const PublicationModal: React.FC<Props> = ({ visible, setModalVisible, un
                                     underlineColor="gray"
                                     activeOutlineColor={Colors.active}
                                     accessibilityLabel="set_retransmission_interval"
+                                    testID="set_retransmission_interval"
                                     disabled={publishRetransmissionCount == -1}
                                 />
                             </View>
                         </View>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 15 }}>
-                            <TouchableOpacity onPress={() => setModalVisible(!visible)} accessibilityLabel="close">
+                            <TouchableOpacity onPress={() => setModalVisible(!visible)} accessibilityLabel="close" testID="close">
                                 <Text style={[meshStyles.modalTextButton]}>Close</Text>
                             </TouchableOpacity>
                             {!isLoading ? (
-                                <TouchableOpacity onPress={handleApply} disabled={!isFormValid()} accessibilityLabel="apply">
+                                <TouchableOpacity onPress={handleApply} disabled={!isFormValid()} accessibilityLabel="apply" testID="apply">
                                     <Text style={[meshStyles.modalTextButton, { opacity: isFormValid() ? 1 : 0.2 }]}>Apply</Text>
                                 </TouchableOpacity>
                             ) :

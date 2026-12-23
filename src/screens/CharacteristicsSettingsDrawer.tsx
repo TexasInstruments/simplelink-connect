@@ -325,13 +325,13 @@ const CharacteristicsSettingsDrawer: React.FC<Props> = ({ navigation }) => {
       return;
     }
     navigation.closeDrawer(); // Close the drawer
-    navigation.navigate('TestParameters', { testService: serviceName, peripheralId: periNameId.peripheralId, peripheralName: periNameId.peripheralName }, { pop: true });
+    navigation.navigate('TestParameters', { testService: serviceName, peripheralId: periNameId.peripheralId, peripheralName: periNameId.peripheralName });
   }
 
   // OAD configuration
   function handleSetRepoURL() {
     navigation.closeDrawer(); // Close the drawer
-    navigation.navigate('ConfigRepository', { pop: true });
+    navigation.navigate('ConfigRepository');
   }
 
 

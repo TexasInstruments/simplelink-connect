@@ -1,5 +1,5 @@
 import { Text, TouchableOpacity } from '../Themed';
-import { StyleSheet, NativeModules, View, NativeEventEmitter, InteractionManager, EmitterSubscription, Alert, Platform } from 'react-native';
+import { StyleSheet, NativeModules, View, NativeEventEmitter, InteractionManager, EmitterSubscription, Alert, Platform, Linking } from 'react-native';
 import Colors from '../../constants/Colors';
 import { useCallback, useRef, useState, } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -54,20 +54,69 @@ const BleMesh: React.FC = () => {
         }, [])
     );
 
+    const checkProvisioningNoticeShown = async (): Promise<boolean> => {
+        const shown = await AsyncStorage.getItem('@securityNotice/provisioningShown');
+        return shown === 'true';
+    };
+
+    const markProvisioningNoticeAsShown = async (): Promise<void> => {
+        await AsyncStorage.setItem('@securityNotice/provisioningShown', 'true');
+    };
+
+    const showProvisioningSecurityNotice = async (): Promise<void> => {
+        Alert.alert(
+            'Bluetooth Mesh Notice',
+            'Bluetooth Mesh provisioning following this approach is for evaluation only. Tap Learn more to read the security notice published by the Bluetooth SIG.',
+            [
+                {
+                    text: 'Continue',
+                    onPress: async () => {
+                        await markProvisioningNoticeAsShown();
+                        navigation.navigate('BleMeshScanner', { scanProvisionedNodes: false, unicastAddr: undefined });
+                    },
+                    isPreferred: true,
+                },
+                {
+                    text: 'Learn more',
+                    onPress: async () => {
+                        try {
+                            await Linking.openURL('https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/impersonation-mesh/');
+                        } catch (e) {
+                            console.warn('Failed to open security notice URL', e)
+                        } finally {
+                            showProvisioningSecurityNotice();
+                        }
+                    },
+                },
+                {
+                    text: 'Cancel',
+                    style: 'destructive',
+                    onPress: () => {},
+                },
+            ],
+            { cancelable: true }
+        );
+    };
+
     const onAddNodePressed = async () => {
         const keys = await callMeshModuleFunction('getMeshApplicationsKeys') as ApplicationKey[];
         if (!keys || keys.length == 0) {
             Alert.alert('Error', 'Please add at least one application key to network before provisioning node.', [
                 {
                     text: 'OK',
-                    onPress: async () => navigation.navigate('BleMeshApplicationKeys', { pop: true }),
+                    onPress: async () => navigation.navigate('BleMeshApplicationKeys'),
                     style: 'destructive',
                 },
                 { text: 'Cancel', onPress: () => console.log('Cancel Pressed') },
             ]);
         }
         else {
-            navigation.navigate('BleMeshScanner', { scanProvisionedNodes: false, unicastAddr: undefined }, { pop: true })
+            const noticeShown = await checkProvisioningNoticeShown();
+            if (!noticeShown) {
+                showProvisioningSecurityNotice();
+            } else {
+                navigation.navigate('BleMeshScanner', { scanProvisionedNodes: false, unicastAddr: undefined });
+            }
         }
     }
 
@@ -116,8 +165,8 @@ const BleMesh: React.FC = () => {
         return (
             <View style={[styles.node, meshStyles.shadow]}>
                 <View style={[styles.row, { justifyContent: 'space-between' }]}>
-                    <View style={{ flex: 1, marginRight: 10 }}>
-                        <Text style={styles.nodeName} numberOfLines={2} ellipsizeMode="tail" accessibilityLabel="node_name">
+                    <View style={{ flex: 1, marginRight: 10 }} accessibilityLabel="node_name" testID="node_name">
+                        <Text style={styles.nodeName} numberOfLines={2} ellipsizeMode="tail" >
                             {node.name ?? "Unknown"}
                         </Text>
                         <Text style={styles.nodeCompany}>{node.company}</Text>
@@ -150,10 +199,11 @@ const BleMesh: React.FC = () => {
                     <FAB
                         icon="arrow-right"
                         style={[styles.button, { width: 40, alignSelf: 'flex-end' }]}
-                        onPress={() => navigation.navigate('BleMeshConfigureNode', { unicastAddr: node.unicastAddress, isConnecting: false }, { pop: true })}
+                        onPress={() => navigation.navigate('BleMeshConfigureNode', { unicastAddr: node.unicastAddress, isConnecting: false })}
                         size={'small'}
                         color='black'
                         accessibilityLabel={"right_arrow_" + node.unicastAddress.toString(16).toLocaleUpperCase()}
+                        testID={"right_arrow_" + node.unicastAddress.toString(16).toLocaleUpperCase()}
                     />
                 </View>
             </View>
@@ -174,7 +224,7 @@ const BleMesh: React.FC = () => {
         <View style={styles.container}>
             <View style={styles.titleContainer}>
                 <Text style={styles.title} numberOfLines={1}>{netName}</Text>
-                <MaterialIcons name="edit" size={30} onPress={() => setIsEditNameModalVisible(true)} accessibilityLabel="edit_network_name" />
+                <MaterialIcons name="edit" size={30} onPress={() => setIsEditNameModalVisible(true)} accessibilityLabel="edit_network_name" testID="edit_network_name"/>
             </View>
             <Text style={styles.subtitle}>Last update: {netTimestamp}</Text>
 
@@ -190,6 +240,7 @@ const BleMesh: React.FC = () => {
                     style={[meshStyles.button, meshStyles.shadow, { backgroundColor: 'white' }]}
                     onPress={onAddNodePressed}
                     accessibilityLabel='add_node_btn'
+                    testID='add_node_btn'
                 >
                     <Text style={styles.addButtonText}>Add node</Text>
                 </TouchableOpacity>

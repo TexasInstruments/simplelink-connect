@@ -1,5 +1,6 @@
 package com.ti.connectivity.simplelinkconnect;
 
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.util.Log;
 
@@ -11,14 +12,20 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 
 /**
- * CSModuleStub - Stub implementation of CSModule for devices running Android < 16 (API < 36)
+ * CSModuleBase - base Channel Sounding module, loaded on all devices.
  *
- * This stub provides the same React Native interface as CSModule but returns
- * unsupported/no-op responses. This allows the app to run on older Android
- * versions without crashing due to missing android.ranging.* classes.
+ * isChannelSoundingSupported() answers only "can this phone do CS at all?" — it gates
+ * on OS version and hardware feature flag only. Runtime issues (RANGING permission,
+ * CS disabled by user/regulatory, session open failure) are surfaced on the CS screen
+ * via the existing onOpenFailed / onScanError event listeners.
+ *
+ * startChannelSounding / stopChannelSounding are no-ops here; the full implementation
+ * lives in CSModule (API 36+ only).
  */
 public class CSModuleBase extends ReactContextBaseJavaModule {
-    private  String TAG= "CSModuleBase";
+
+    private static final String TAG = "CSModuleBase";
+
     public CSModuleBase(ReactApplicationContext context) {
         super(context);
     }
@@ -31,9 +38,26 @@ public class CSModuleBase extends ReactContextBaseJavaModule {
 
     @ReactMethod
     public void isChannelSoundingSupported(Promise promise) {
-        boolean supported = Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1;
-        Log.i(TAG, "Channel Sounding supported: " + supported + " (SDK_INT_FULL: " + Build.VERSION.SDK_INT_FULL + ")");
-        promise.resolve(supported);
+        // a. Channel Sounding / Ranging APIs require Android 16 (API 36)
+        if (Build.VERSION.SDK_INT < 36) {
+            Log.i(TAG, "CS check: SDK=" + Build.VERSION.SDK_INT + " < 36 -> false");
+            promise.resolve(false);
+            return;
+        }
+
+        // b. Hardware feature flag.
+        //    FEATURE_BLUETOOTH_LE_CHANNEL_SOUNDING = "android.hardware.bluetooth_le.channel_sounding"
+        //    is a compile-time String constant (inlined by javac), safe on older runtimes.
+        ReactApplicationContext context = getReactApplicationContext();
+        boolean featureFlag = context != null && context.getPackageManager() != null
+                && context.getPackageManager()
+                        .hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE_CHANNEL_SOUNDING);
+
+        Log.i(TAG, "CS check: SDK=" + Build.VERSION.SDK_INT
+                + ", " + Build.MANUFACTURER + "/" + Build.MODEL
+                + ", featureFlag=" + featureFlag);
+
+        promise.resolve(featureFlag);
     }
 
     @ReactMethod

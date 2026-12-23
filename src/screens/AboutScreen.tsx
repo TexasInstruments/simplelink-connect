@@ -44,7 +44,7 @@ const AboutScreen: React.FC = () => {
                 </View>
 
                 <View style={styles.footer}>
-                    <Text style={styles.versionText}>Version: 2.2.0</Text>
+                    <Text style={styles.versionText}>Version: 2.2.2</Text>
                     <View style={styles.sourceRow}>
                         <Text style={styles.versionText}>Source Code:</Text>
                         <Text

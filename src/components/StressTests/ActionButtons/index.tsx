@@ -26,7 +26,7 @@ const ActionButtons: React.FC<Props> = ({
             </TouchableOpacity>
             {!isRunning && (
                 <TouchableOpacity
-                    onPress={() => navigation.navigate('TestResultsScreen', { isGattTestingOnly: isGattTestingOnly }, { pop: true })}
+                    onPress={() => navigation.navigate('TestResultsScreen', { isGattTestingOnly: isGattTestingOnly })}
                     style={[{
                         ...styles.button,
 

@@ -114,6 +114,16 @@ public class CSModule extends ReactContextBaseJavaModule {
         return "CSModule";
     }
 
+    @ReactMethod
+    public void addListener(String eventName) {
+        // Required for NativeEventEmitter support
+    }
+
+    @ReactMethod
+    public void removeListeners(Integer count) {
+        // Required for NativeEventEmitter support
+    }
+
     /**
      * Ensures that the RANGING permission is granted.
      * If not granted, requests it from the user using React Native's permission system.

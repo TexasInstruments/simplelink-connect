@@ -278,10 +278,10 @@ const TestForm: React.FC<Props> = (
         updateTestParams(testParams);
 
         if (peripheralId) {
-            navigation.navigate('GattTesting', { testService: testService, peripheralId: peripheralId, peripheralName: peripheralName }, { pop: true });
+            navigation.navigate('GattTesting', { testService: testService, peripheralId: peripheralId, peripheralName: peripheralName });
         }
         else {
-            navigation.navigate('StressTest', { pop: true });
+            navigation.navigate('StressTest');
         }
     }
 

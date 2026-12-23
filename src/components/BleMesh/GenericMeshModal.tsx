@@ -43,13 +43,14 @@ export const GenericMeshModal: React.FC<Props> = ({ visible, title, currentValue
                         onChangeText={setValue}
                         underlineColor="gray"
                         activeOutlineColor={Colors.active}
-                        accessibilityLabel={title}
+                        accessibilityLabel={title.toLowerCase().replace(/\s+/g, '_').replace(/[^\w_]/g, '')}
+                        testID={title.toLowerCase().replace(/\s+/g, '_').replace(/[^\w_]/g, '')}
                     />
                     <View style={[styles.row, { marginTop: 10 }]}>
                         <TouchableOpacity onPress={() => setModalVisible(!visible)}>
                             <Text style={[meshStyles.modalTextButton]}>Close</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={() => { onClickSave(value); setModalVisible(false); }}  accessibilityLabel="save">
+                        <TouchableOpacity onPress={() => { onClickSave(value); setModalVisible(false); }}  accessibilityLabel="save" testID="save">
                             <Text style={[meshStyles.modalTextButton]}>Save</Text>
                         </TouchableOpacity>
                     </View>

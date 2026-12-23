@@ -15,14 +15,14 @@ interface Props {
 }
 
 const PeripheralIcon: React.FC<Props> = ({ icon, color, size }) => {
-  if (icon?.type === 'brands') {
+  if (icon?.type === 'brands' && icon.name) {
     return <BrandIcon size={size} name={icon.name as BrandIconName} />;
   }
 
   return (
     <Icon
-      name={icon ? icon.name : 'devices'}
-      type={icon?.type ? icon.type : 'material'}
+      name={icon?.name || 'devices'}
+      type={icon?.type && icon.type !== 'brands' ? icon.type : 'material'}
       size={size ? size : 20}
       color={color}
     />

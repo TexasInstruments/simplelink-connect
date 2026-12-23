@@ -107,7 +107,7 @@ const BleMeshApplicationKeys: React.FC = () => {
         return (
             <View style={[meshStyles.optionsBox, meshStyles.shadow]}>
                 <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(appKey)}>
-                    <Text style={[meshStyles.subject]} accessibilityLabel={appKey.name}>{appKey.name}</Text>
+                    <Text style={[meshStyles.subject]} accessibilityLabel={appKey.name} testID={appKey.name}>{appKey.name}</Text>
                     <MaterialIcons name={appKey.expand ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={20} />
                 </TouchableOpacity>
                 {
@@ -165,6 +165,7 @@ const BleMeshApplicationKeys: React.FC = () => {
             <TouchableOpacity
                 style={meshStyles.fab}
                 onPress={openAddKeyModal}
+                testID="add_key_btn"
                 accessibilityLabel="add_key_btn"
             >
                 <MaterialCommunityIcons

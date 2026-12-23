@@ -85,6 +85,7 @@ export const AddAppKeyDialog: React.FC<Props> = ({ visible, setAppKeys, appKeys,
                             onChangeText={setNewKeyName}
                             underlineColor="gray"
                             activeOutlineColor={Colors.active}
+                            testID="name"
                             accessibilityLabel="name"
                         />
                         <TextInput
@@ -100,7 +101,7 @@ export const AddAppKeyDialog: React.FC<Props> = ({ visible, setAppKeys, appKeys,
                             <TouchableOpacity onPress={() => setModalVisible(!visible)} style={[meshStyles.modalButton]}>
                                 <Text style={[meshStyles.modalTextButton]}>Close</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity onPress={() => { addNewKey(); setModalVisible(false); }} style={[meshStyles.modalButton]} accessibilityLabel="save">
+                            <TouchableOpacity onPress={() => { addNewKey(); setModalVisible(false); }} style={[meshStyles.modalButton]} testID="save" accessibilityLabel="save" >
                                 <Text style={[meshStyles.modalTextButton]}>Save</Text>
                             </TouchableOpacity>
                         </View>

@@ -206,7 +206,7 @@ const BleMeshProvisioners: React.FC = () => {
     const DisplayProvisionerNode = ({ provisioner }: { provisioner: ProvisionerNode }) => {
         return (
             <View style={[meshStyles.optionsBox, meshStyles.shadow]}>
-                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(provisioner.unicastAddress)} accessibilityLabel="down_arrow">
+                <TouchableOpacity style={[meshStyles.item]} onPress={() => toggleExpand(provisioner.unicastAddress)} accessibilityLabel="down_arrow" testID="down_arrow">
                     <View style={{ flexDirection: 'row', justifyContent: 'flex-start', flex: 1 }}>
                         <Text style={[meshStyles.subject, { flex: 1 }]} numberOfLines={1} >{provisioner.name}</Text>
                         <Text style={[meshStyles.subject]} >{provisioner.isCurrent ? '(Current)' : ''}</Text>
@@ -233,7 +233,7 @@ const BleMeshProvisioners: React.FC = () => {
                                     <Text style={[meshStyles.topic]}>Unicast Address</Text>
                                     <Text numberOfLines={1} style={[styles.text, { maxWidth: 200 }]}>0x{provisioner.unicastAddress.padStart(4, '0')}</Text>
                                 </View>
-                                <TouchableOpacity style={{ marginLeft: 10 }} onPress={() => handlePressedEditUnicastAddress(provisioner)} accessibilityLabel="unicast_addr">
+                                <TouchableOpacity style={{ marginLeft: 10 }} onPress={() => handlePressedEditUnicastAddress(provisioner)} accessibilityLabel="unicast_addr" testID="unicast_addr">
                                     <MaterialIcons name="edit" size={20} />
                                 </TouchableOpacity>
 
@@ -272,7 +272,7 @@ const BleMeshProvisioners: React.FC = () => {
                                         </Text>
                                     ))}
                                 </View>
-                                <TouchableOpacity style={{ marginLeft: 10 }} onPress={() => handlePressedEditUnicastRanges(provisioner)} accessibilityLabel="allocated_unicast_ranges">
+                                <TouchableOpacity style={{ marginLeft: 10 }} onPress={() => handlePressedEditUnicastRanges(provisioner)} accessibilityLabel="allocated_unicast_ranges" testID="allocated_unicast_ranges">
                                     <MaterialIcons name="edit" size={20} />
                                 </TouchableOpacity>
                             </View>

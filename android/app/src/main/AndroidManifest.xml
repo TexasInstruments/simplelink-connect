@@ -28,6 +28,7 @@
 
     <!-- Features -->
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
+    <uses-feature android:name="android.hardware.bluetooth_le.channel_sounding" android:required="false"/>
 
     <!-- Intent queries -->
     <queries>
